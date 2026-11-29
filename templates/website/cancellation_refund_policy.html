@@ -1,0 +1,53 @@
+{% extends "website/partials/legal/_policy_layout.html" %}
+{% comment %} /cancellation-refund-policy/  (design: src/app/cancellation-refund-policy/page.tsx via components/site/PolicyPage.tsx) {% endcomment %}
+
+{% block title %}Cancellation &amp; Refund Policy — ArkaShine Innovations{% endblock %}
+{% block description %}When ArkaShine orders can be cancelled, how refunds are processed, non-refundable items and replacement terms.{% endblock %}
+{% block policy_eyebrow %}Orders &amp; Refunds{% endblock %}
+{% block policy_title %}Cancellation &amp; Refund Policy{% endblock %}
+
+{% block policy_toc %}
+        <ol class="mt-6 hidden space-y-1.5 border-l border-emerald-900/15 pl-4 text-sm lg:block">
+          <li><a href="#cancellation" class="text-[#3f5a4f] hover:text-emerald-700">1. Order Cancellation</a></li>
+          <li><a href="#refunds" class="text-[#3f5a4f] hover:text-emerald-700">2. Refunds</a></li>
+          <li><a href="#non-refundable" class="text-[#3f5a4f] hover:text-emerald-700">3. Non-Refundable Items</a></li>
+          <li><a href="#replacement" class="text-[#3f5a4f] hover:text-emerald-700">4. Replacement</a></li>
+        </ol>
+{% endblock %}
+
+{% block policy_sections %}
+      <section id="cancellation" class="scroll-mt-24 rounded-2xl border border-emerald-900/10 bg-white/70 p-6">
+        <h2 class="font-display text-xl font-bold text-[#0e2a21]">1. Order Cancellation</h2>
+        <div class="policy-body mt-3 space-y-3 text-[15px] leading-relaxed text-[#2b3a33]">
+          <ul class="list-disc space-y-1 pl-5 marker:text-emerald-600">
+            <li>Orders can be cancelled before dispatch by contacting us.</li>
+            <li>Cancellation is not allowed once the product is dispatched.</li>
+          </ul>
+        </div>
+      </section>
+      <section id="refunds" class="scroll-mt-24 rounded-2xl border border-emerald-900/10 bg-white/70 p-6">
+        <h2 class="font-display text-xl font-bold text-[#0e2a21]">2. Refunds</h2>
+        <div class="policy-body mt-3 space-y-3 text-[15px] leading-relaxed text-[#2b3a33]">
+          <ul class="list-disc space-y-1 pl-5 marker:text-emerald-600">
+            <li>Approved refunds will be processed within 7–10 working days.</li>
+            <li>Shipping charges are non-refundable.</li>
+          </ul>
+        </div>
+      </section>
+      <section id="non-refundable" class="scroll-mt-24 rounded-2xl border border-emerald-900/10 bg-white/70 p-6">
+        <h2 class="font-display text-xl font-bold text-[#0e2a21]">3. Non-Refundable Items</h2>
+        <div class="policy-body mt-3 space-y-3 text-[15px] leading-relaxed text-[#2b3a33]">
+          <ul class="list-disc space-y-1 pl-5 marker:text-emerald-600">
+            <li>Used devices, consumables, chemicals, and cartridges</li>
+            <li>Orders cancelled after dispatch</li>
+            <li>Damage due to misuse or improper handling</li>
+          </ul>
+        </div>
+      </section>
+      <section id="replacement" class="scroll-mt-24 rounded-2xl border border-emerald-900/10 bg-white/70 p-6">
+        <h2 class="font-display text-xl font-bold text-[#0e2a21]">4. Replacement</h2>
+        <div class="policy-body mt-3 space-y-3 text-[15px] leading-relaxed text-[#2b3a33]">
+          <p>Manufacturing defects will be handled through repair or replacement as per warranty or AMC terms.</p>
+        </div>
+      </section>
+{% endblock %}

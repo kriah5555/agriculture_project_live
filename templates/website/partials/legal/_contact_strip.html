@@ -1,0 +1,36 @@
+{% comment %} "Contact us" strip at the end of the policy pages and /soil-partners (design: ContactStrip, tone="light").
+   Static markup, no behaviour. {% endcomment %}
+<section aria-label="Contact ArkaShine" class="py-12 bg-[#eaf5dc]">
+  <div class="container-site">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <p class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#1E7A33]">Contact us</p>
+        <h2 class="mt-2 font-display text-2xl font-bold sm:text-3xl text-[#162a54]">Talk to the ArkaShine team</h2>
+        <p class="mt-1 flex items-center gap-1.5 text-sm text-[#5b6575]">
+          {% include "website/partials/legal/_icon.html" with i="map-pin" c="h-4 w-4 shrink-0" %} 38, 1st Main Rd, 3rd Stage, 4th Block, SBI Staff Colony, Basaveshwar Nagar, Bengaluru, Karnataka 560079, India · Mon–Sat, 9:30 AM – 6:30 PM IST
+        </p>
+      </div>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:min-w-[460px]">
+        <a href="tel:+919611297893" class="group flex items-center gap-3 rounded-2xl border px-4 py-3 transition-all border-[#162a54]/10 bg-[#fff] text-[#162a54] hover:border-[#1E7A33]/40 hover:shadow-md">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E7A33] text-[#fff] transition-transform group-hover:scale-110">{% include "website/partials/legal/_icon.html" with i="phone" c="h-5 w-5" w="1.7" %}</span>
+          <span class="min-w-0">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#5b6575]">Call us</span>
+            <span class="block truncate text-sm font-semibold">+91 96112 97893</span>
+          </span>
+        </a>
+        <a href="https://wa.me/919611297893?text=Hi%20ArkaShine,%20I%20would%20like%20to%20book%20a%20demo%20for%20SoiLenz%202.0" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 rounded-2xl border px-4 py-3 transition-all border-[#162a54]/10 bg-[#fff] text-[#162a54] hover:border-[#1E7A33]/40 hover:shadow-md">
+          <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#1E7A33] text-[#fff] transition-transform group-hover:scale-110">{% include "website/partials/legal/_icon.html" with i="message-circle" c="h-5 w-5" w="1.7" %}</span>
+          <span class="min-w-0">
+            <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#5b6575]">WhatsApp</span>
+            <span class="block truncate text-sm font-semibold">+91 96112 97893</span>
+          </span>
+        </a>
+        <div class="col-span-1 sm:col-span-2 rounded-2xl border px-4 py-3 border-[#162a54]/10 bg-[#fff]">
+          <span class="block font-mono text-[10px] uppercase tracking-[0.16em] mb-1 text-[#5b6575]">Email us</span>
+          <a href="mailto:karbari.rsudha@gmail.com" class="block truncate text-sm font-medium transition-colors hover:text-[#1E7A33] text-[#162a54]">karbari.rsudha@gmail.com</a>
+          <a href="mailto:sudha.karbari@arkashine-innovations.com" class="block truncate text-sm font-medium transition-colors hover:text-[#1E7A33] text-[#162a54]">sudha.karbari@arkashine-innovations.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

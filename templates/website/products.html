@@ -1,0 +1,32 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% comment %} Products page — www.arkashine-innovations.com/products/
+   (route: agriapp/urls.py TemplateView; design: Arkashine-website src/app/products + ProductsShowcase)
+   Sections are partials in website/partials/products/, behaviour in static/website/js/products/products.js,
+   styles not in the design's Tailwind build in static/website/css/products.css. {% endcomment %}
+
+{% block title %}Products · SoiLenz 2.0, pH/EC Bottle &amp; Upcoming Devices — ArkaShine{% endblock %}
+{% block description %}ArkaShine soil intelligence devices: SoiLenz 2.0 portable soil lab and the pH/EC bottle, available now. Coming soon: Soil Sparsh, Soil Life and a water testing device.{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'website/css/home-contact.css' %}">
+  <link rel="stylesheet" href="{% static 'website/css/products.css' %}">
+{% endblock %}
+
+{% block body %}
+  {# zero-height #top: site.js keeps the header in its solid (light) state from the first pixel on this light page #}
+  <div id="top" aria-hidden="true"></div>
+  {% include "website/partials/_header.html" %}
+  <main id="main-content" class="pp-page relative w-full overflow-x-clip bg-[#fbf7ee] text-[#162a54]">
+    {% include "website/partials/products/_hero.html" %}
+    {% include "website/partials/products/_available.html" %}
+    {% include "website/partials/products/_upcoming.html" %}
+    {% include "website/partials/products/_contact_strip.html" %}
+    {% include "website/partials/home/_contact_footer.html" %}
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script defer src="{% static 'website/js/home/contact.js' %}"></script>
+  <script defer src="{% static 'website/js/products/products.js' %}"></script>
+{% endblock %}

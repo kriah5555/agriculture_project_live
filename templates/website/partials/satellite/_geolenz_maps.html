@@ -1,0 +1,63 @@
+{% load static %}
+{% comment %} GeoLenz nutrient maps (design: GeoLenzNutrientMaps): four steps beside the matching map view.
+   Hover/click a step to show its image — static/website/js/satellite/geolenz-maps.js. Images are reference layouts. {% endcomment %}
+<div data-geolenz class="grid gap-6 text-[#fff] lg:grid-cols-12">
+  <div class="lg:col-span-4">
+    <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#a7d48a]">GeoLenz · from tickets to maps</p>
+    <h2 class="mt-2 font-display text-2xl font-bold leading-tight sm:text-3xl">Every ticket becomes part of a field map.</h2>
+    <ol class="mt-6 space-y-2">
+      <li>
+        <button type="button" aria-pressed="true" data-geo-step data-img="{% static 'website/images/geolenz/geolenz-platform.webp' %}" data-pos="50% 50%" data-title="Tickets come in"
+          class="geo-step is-on flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition-colors">
+          <span class="geo-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">{% include "website/partials/satellite/_icon.html" with name="receipt" cls="h-4 w-4" sw="1.8" %}</span>
+          <span>
+            <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#a7d48a]">Step 01</span>
+            <span class="block text-[15px] font-semibold">Tickets come in</span>
+            <span class="mt-0.5 block text-[13px] leading-relaxed text-[#fff]/75">Each SoiLenz test prints a ticket with 14 parameters for one sample point.</span>
+          </span>
+        </button>
+      </li>
+      <li>
+        <button type="button" aria-pressed="false" data-geo-step data-img="{% static 'website/images/geolenz/geolenz-platform.webp' %}" data-pos="60% 50%" data-title="Values entered in GeoLenz"
+          class="geo-step flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition-colors">
+          <span class="geo-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">{% include "website/partials/satellite/_icon.html" with name="map-pin" cls="h-4 w-4" sw="1.8" %}</span>
+          <span>
+            <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#a7d48a]">Step 02</span>
+            <span class="block text-[15px] font-semibold">Values entered in GeoLenz</span>
+            <span class="mt-0.5 block text-[13px] leading-relaxed text-[#fff]/75">We enter each ticket's values against its sample point on the field boundary.</span>
+          </span>
+        </button>
+      </li>
+      <li>
+        <button type="button" aria-pressed="false" data-geo-step data-img="{% static 'website/images/geolenz/geolenz-precision-map.webp' %}" data-pos="50% 50%" data-title="Nutrient maps"
+          class="geo-step flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition-colors">
+          <span class="geo-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">{% include "website/partials/satellite/_icon.html" with name="layers" cls="h-4 w-4" sw="1.8" %}</span>
+          <span>
+            <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#a7d48a]">Step 03</span>
+            <span class="block text-[15px] font-semibold">Nutrient maps</span>
+            <span class="mt-0.5 block text-[13px] leading-relaxed text-[#fff]/75">GeoLenz maps N, P, K, pH and organic matter across the whole field, zone by zone.</span>
+          </span>
+        </button>
+      </li>
+      <li>
+        <button type="button" aria-pressed="false" data-geo-step data-img="{% static 'website/images/geolenz/geolenz-mapping-report.webp' %}" data-pos="50% 40%" data-title="Field report and plan"
+          class="geo-step flex w-full items-start gap-3 rounded-2xl border p-3 text-left transition-colors">
+          <span class="geo-step-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl">{% include "website/partials/satellite/_icon.html" with name="file-down" cls="h-4 w-4" sw="1.8" %}</span>
+          <span>
+            <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-[#a7d48a]">Step 04</span>
+            <span class="block text-[15px] font-semibold">Field report and plan</span>
+            <span class="mt-0.5 block text-[13px] leading-relaxed text-[#fff]/75">A mapping report with soil health scores and zone-wise fertiliser recommendations.</span>
+          </span>
+        </button>
+      </li>
+    </ol>
+  </div>
+  <div class="lg:col-span-8">
+    <div data-geo-view class="relative aspect-[16/10] overflow-hidden rounded-3xl bg-[#fff] shadow-2xl">
+      <div class="geo-layer is-in absolute inset-0">
+        <img src="{% static 'website/images/geolenz/geolenz-platform.webp' %}" alt="GeoLenz: Tickets come in" class="absolute inset-0 h-full w-full object-contain" style="object-position:50% 50%">
+      </div>
+    </div>
+    <p class="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-[#fff]/60">Reference layout · sample data</p>
+  </div>
+</div>

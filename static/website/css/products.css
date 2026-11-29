@@ -1,0 +1,74 @@
+/*
+ * Products page (templates/website/products.html) — the motion the design did with
+ * Motion (motion/react). Layout/colour classes come straight from site.css (the design's
+ * Tailwind build already contains every class ProductsShowcase uses); only animation
+ * hooks live here, prefixed pp-.
+ * Easing [0.22, 1, 0.36, 1] = the design's `ease`.
+ */
+.pp-page { --pp-ease: cubic-bezier(0.22, 1, 0.36, 1); padding-top: 68px; }
+@media (min-width: 48rem) { .pp-page { padding-top: 80px; } }
+
+/* ---------- hero intro (initial → animate on mount) ---------- */
+@keyframes pp-up    { from { opacity: 0; transform: translateY(12px); } }
+@keyframes pp-rise  { from { opacity: 0; transform: translateY(24px); } }
+@keyframes pp-card  { from { opacity: 0; transform: translateY(30px); } }
+@keyframes pp-fade  { from { opacity: 0; } }
+@keyframes pp-pop   { from { opacity: 0; transform: scale(0.8); } }
+.pp-intro-up   { animation: pp-up 0.6s var(--pp-ease) both; }
+.pp-intro-rise { animation: pp-rise 0.8s var(--pp-ease) 0.1s both; }
+.pp-intro-fade { animation: pp-fade 0.6s ease 0.3s both; }
+.pp-intro-card { animation: pp-card 0.9s var(--pp-ease) 0.2s both; }
+/* spring (stiffness 260, damping 16) ≈ overshooting curve */
+.pp-intro-pop  { display: inline-block; animation: pp-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pp-d, 0.4s) both; }
+
+/* ---------- hero carousel (AnimatePresence popLayout, 0.8s) ---------- */
+.pp-slide {
+  opacity: 0;
+  transform: translateX(40px) scale(1.08);
+  transition: opacity 0.8s var(--pp-ease), transform 0.8s var(--pp-ease);
+}
+.pp-slide.is-active { opacity: 1; transform: none; }
+.pp-slide.is-leaving { opacity: 0; transform: translateX(-40px) scale(0.96); }
+.pp-slide.pp-no-tr { transition: none; }
+/* caption: AnimatePresence mode="wait" — out up, then in from below (0.4s each) */
+.pp-caption { transition: opacity 0.4s ease, transform 0.4s ease; }
+.pp-caption.is-out { opacity: 0; transform: translateY(-10px); }
+.pp-caption.is-pre { opacity: 0; transform: translateY(10px); transition: none; }
+
+/* ---------- reveal on scroll (whileInView, once) ---------- */
+html.js .pp-reveal {
+  opacity: 0;
+  transition: opacity 0.5s var(--pp-ease), transform 0.5s var(--pp-ease);
+  transition-delay: var(--pp-d, 0s);
+}
+html.js .pp-reveal[data-pp-rv="left"]  { transform: translateX(-50px); transition-duration: 0.9s; }
+html.js .pp-reveal[data-pp-rv="right"] { transform: translateX(50px); transition-duration: 0.9s; }
+html.js .pp-reveal[data-pp-rv="up"]    { transform: translateY(14px); }
+/* chips: spring (stiffness 300, damping 15) from scale .6 */
+html.js .pp-reveal[data-pp-rv="pop"]   { transform: scale(0.6); transition-duration: 0.3s, 0.55s; transition-timing-function: ease, cubic-bezier(0.34, 1.6, 0.64, 1); }
+/* upcoming cards: spring (stiffness 120, damping 16) from y 40 */
+html.js .pp-reveal[data-pp-rv="rise"]  { transform: translateY(40px); transition-duration: 0.8s, 1s; transition-timing-function: ease, cubic-bezier(0.34, 1.25, 0.64, 1); }
+/* connecting line: scaleX 0 → 1, 1.4s */
+html.js .pp-reveal[data-pp-rv="line"]  { opacity: 1; transform: scaleX(0); transition: transform 1.4s var(--pp-ease); }
+html.js .pp-reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- product image shimmer (moved by GSAP: left -30% → 130%) ---------- */
+.pp-shimmer { left: -30%; }
+
+/* ---------- upcoming cards ---------- */
+/* whileHover y: -8 (spring) */
+.pp-up-card { transition: transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1); }
+.pp-up-card:hover { transform: translateY(-8px); }
+/* icon float: y [0,-8,0], rotate [0,-4,0], 5s loop */
+@keyframes pp-float { 50% { transform: translateY(-8px) rotate(-4deg); } }
+.pp-float { animation: pp-float 5s ease-in-out infinite; }
+
+/* ---------- reduced motion: Motion's reducedMotion="user" drops transforms ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .pp-intro-up, .pp-intro-rise, .pp-intro-card, .pp-intro-pop { animation-name: pp-fade; }
+  .pp-slide, .pp-slide.is-leaving, .pp-caption.is-out, .pp-caption.is-pre { transform: none; }
+  html.js .pp-reveal, html.js .pp-reveal[data-pp-rv] { opacity: 1; transform: none; transition: none; }
+  .pp-up-card, .pp-up-card:hover { transform: none; transition: none; }
+  .pp-float { animation: none; }
+  .pp-shimmer { display: none; }
+}

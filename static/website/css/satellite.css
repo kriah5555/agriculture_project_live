@@ -1,0 +1,119 @@
+/*
+ * GeoLenz page (/satellite/) — styles for what the design did with Motion, plus
+ * utility classes the page uses that are not in the compiled site.css.
+ */
+
+/* ---------- utilities missing from site.css ---------- */
+.sat-credit { color: rgb(255 255 255 / 0.6); }
+
+/* ---------- hero ---------- */
+.sat-mosaic { animation: sat-drift 30s ease-in-out infinite; transform: scale(1.05); }
+@keyframes sat-drift {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50% { transform: translate(-18px, 12px) scale(1.1); }
+}
+.sat-orbit { animation: sat-spin 18s linear infinite; }
+@keyframes sat-spin { to { transform: rotate(360deg); } }
+
+/* hero text entrance (motion initial → animate) */
+html.js .sat-in { opacity: 0; transition: opacity .6s ease, transform .7s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--sat-delay, 0s); }
+html.js .sat-in-up { transform: translateY(12px); }
+html.js .sat-in-up24 { transform: translateY(24px); }
+html.sat-ready .sat-in { opacity: 1; transform: none; }
+
+/* ---------- tabs ---------- */
+.sat-tab { color: rgb(22 42 84 / 0.7); }
+.sat-tab:hover { color: #162a54; }
+.sat-tab.is-on { color: #fff; }
+.sat-tab:focus-visible { outline: 2px solid #1e7a33; outline-offset: 2px; }
+.sat-tab-pill { left: 4px; top: 4px; }
+.sat-tab-pill.is-ready { transition: left .38s cubic-bezier(.3, 1.25, .5, 1), top .38s cubic-bezier(.3, 1.25, .5, 1), width .38s cubic-bezier(.3, 1.25, .5, 1), height .38s ease; }
+.sat-panel { opacity: 0; transform: translateY(24px); transition: opacity .4s ease, transform .4s ease; }
+.sat-panel.is-in { opacity: 1; transform: none; }
+.sat-panel.is-out { opacity: 0; transform: translateY(-16px); }
+
+/* ---------- phone (whileInView spring) ---------- */
+.sat-phone { transform: rotate(-2deg); }
+html.js .sat-phone { opacity: 0; transform: translateY(40px) rotate(-4deg); transition: opacity .8s ease, transform 1.2s cubic-bezier(.3, 1.35, .5, 1); }
+html.js .sat-phone.is-in { opacity: 1; transform: rotate(-2deg); }
+
+/* ---------- GeoLenz steps ---------- */
+.geo-step { border-color: rgb(255 255 255 / 0.15); }
+.geo-step:hover { border-color: rgb(255 255 255 / 0.35); }
+.geo-step.is-on { border-color: #8cbf5f; background-color: rgb(140 191 95 / 0.15); }
+.geo-step-icon { background-color: rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.8); }
+.geo-step.is-on .geo-step-icon { background-color: #8cbf5f; color: #06201e; }
+.geo-layer { opacity: 0; transform: scale(1.03); transition: opacity .45s ease, transform .45s ease; }
+.geo-layer.is-in { opacity: 1; transform: none; }
+.geo-layer.is-out { opacity: 0; transform: none; }
+
+/* ---------- TerraMap soil map demo ---------- */
+.soil-chip { border-color: rgb(255 255 255 / 0.15); background-color: rgb(13 43 38 / 0.75); color: rgb(255 255 255 / 0.8); }
+.soil-chip.is-on { border-color: #8cbf5f; background-color: rgb(140 191 95 / 0.25); color: #fff; }
+.soil-boxbtn { border-color: rgb(255 255 255 / 0.2); color: rgb(255 255 255 / 0.8); }
+.soil-boxbtn.is-on { border-color: #8cbf5f; background-color: #1e7a33; color: #fff; }
+.soil-analyse { background-color: rgb(74 222 128 / 0.85); }
+.soil-analyse.is-ready { transform: scale(1.05); background-color: #4ade80; box-shadow: 0 0 25px rgba(74, 222, 128, 0.6); }
+
+/* generic enter/exit pieces (AnimatePresence) */
+.soil-drop { opacity: 0; transform: translateY(-8px); transition: opacity .3s ease, transform .3s ease; }
+.soil-drop.is-shown { opacity: 1; transform: none; }
+.soil-fade { opacity: 0; transition: opacity .3s ease; }
+.soil-fade.is-shown { opacity: 1; }
+.soil-slide { opacity: 0; transform: translateX(16px); transition: opacity .3s ease, transform .3s ease; }
+.soil-slide.is-shown { opacity: 1; transform: none; }
+@media (max-width: 639.98px) { .soil-sm-only { display: none !important; } }
+
+/* plot box: springs in from scale 0 / -12deg */
+.soil-plot { max-width: 220px; max-height: 220px; opacity: 0; transform: scale(.8); transition: opacity .3s ease, transform .3s ease; }
+.soil-plot.is-shown { animation: soil-pop .7s cubic-bezier(.3, 1.45, .5, 1) both; }
+@keyframes soil-pop { from { opacity: 0; transform: scale(0) rotate(-12deg); } to { opacity: 1; transform: none; } }
+.soil-plot.is-shown .soil-corner { animation: soil-corner .45s cubic-bezier(.3, 1.7, .5, 1) both; animation-delay: var(--d, 0s); }
+@keyframes soil-corner { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* reference pin drops in with a bounce */
+.soil-pin { opacity: 0; transition: opacity .3s ease; }
+.soil-pin.is-shown { animation: soil-pin-drop .75s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes soil-pin-drop { from { opacity: 0; transform: translateY(-120px); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+.soil-ping { animation: soil-ping 1.6s ease-out infinite; }
+@keyframes soil-ping { from { transform: scale(1); opacity: .8; } to { transform: scale(2.2); opacity: 0; } }
+
+/* satellite scan */
+.soil-scanline { top: -20%; }
+.soil-scan.is-shown .soil-scanline, [data-soil-scan].is-shown .soil-scanline { animation: soil-sweep 1.3s ease-in-out 2 both; }
+@keyframes soil-sweep { from { top: -20%; } to { top: 110%; } }
+.soil-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(9, minmax(0, 1fr)); }
+.soil-cell { border: 1px solid rgb(94 234 212 / 0.2); animation: soil-cell-amber 1.6s ease both; }
+.soil-cell.is-green { animation-name: soil-cell-green; }
+@keyframes soil-cell-amber { 0%, 100% { background-color: rgba(94, 234, 212, 0); } 50% { background-color: rgba(245, 158, 11, 0.35); } }
+@keyframes soil-cell-green { 0%, 100% { background-color: rgba(94, 234, 212, 0); } 50% { background-color: rgba(74, 222, 128, 0.35); } }
+
+/* step tracker + "how it works" */
+.soil-bar { width: 0; transition: width .4s ease; }
+.soil-bar.is-on { width: 100%; }
+.soil-how { opacity: .4; }
+.soil-how.is-on { opacity: 1; }
+.soil-how-num { background-color: rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.6); }
+.soil-how.is-on .soil-how-num { background-color: #1e7a33; color: #fff; }
+
+/* result card */
+.soil-result { opacity: 0; transform: translateY(-20px); transition: opacity .3s ease, transform .3s ease; }
+.soil-result.is-shown { animation: soil-rise .8s cubic-bezier(.3, 1.2, .5, 1) both; }
+@keyframes soil-rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+.soil-card { animation: soil-card .5s ease-out both; animation-delay: var(--d, 0s); }
+@keyframes soil-card { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+.soil-fill { width: 0; animation: soil-fill .9s ease-out forwards; animation-delay: var(--d, 0s); }
+@keyframes soil-fill { to { width: var(--w); } }
+.soil-env { animation: soil-env .55s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: var(--d, 0s); }
+@keyframes soil-env { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+.soil-tag.is-low { background-color: rgb(248 113 113 / 0.15); color: #fca5a5; }
+.soil-tag.is-med { background-color: rgb(251 191 36 / 0.15); color: #fcd34d; }
+
+/* ---------- reduced motion: the design stops the drift and the auto-play ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sat-mosaic { animation: none; }
+  html.js .sat-in, .sat-panel, .geo-layer, .sat-tab-pill.is-ready { transition: none; }
+  html.js .sat-phone { opacity: 1; transform: rotate(-2deg); transition: none; }
+  .soil-plot.is-shown, .soil-pin.is-shown, .soil-result.is-shown, .soil-card, .soil-env, .soil-plot.is-shown .soil-corner { animation-duration: 1ms; animation-delay: 0s; }
+  .soil-fill { animation: none; width: var(--w); }
+}

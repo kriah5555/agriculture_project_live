@@ -1,0 +1,85 @@
+{# 6 golden rules (design: app/growers/page.tsx) — cards flip in on scroll (growers.js) #}
+<section class="py-14 sm:py-20 border-b border-emerald-900/10 bg-[#fbf7ee]">
+  <div class="container-site max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-emerald-800 font-bold">Agronomy Best Practices</p>
+      <h2 class="display mt-2 text-3xl sm:text-4xl text-emerald-950 font-bold">6 Golden Rules for Maximum Biological Efficacy</h2>
+      <p class="mt-2 text-xs font-mono text-emerald-900/70 max-w-md mx-auto">Essential agronomic rules for sustaining beneficial micro-organisms and enzyme integrity.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-rules>
+      <div class="gr-card group relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-6 flex flex-col gap-3 shadow-sm hover:border-emerald-600/40 hover:shadow-lg" style="--gr-delay:0s;--gr-tilt:-0.8deg">
+        <span class="pointer-events-none absolute -right-2 -top-6 font-display text-[92px] font-bold leading-none text-emerald-900/[0.05] transition-colors group-hover:text-emerald-600/15">01</span>
+        <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-emerald-500 to-lime-400 transition-transform duration-500 group-hover:scale-x-100"></span>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-emerald-100 flex items-center justify-center text-[#162a54] shrink-0 border border-emerald-200 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-droplet h-5 w-5" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg></div>
+          <span class="font-mono text-xs font-bold text-emerald-800">Rule 01</span>
+        </div>
+        <h4 class="font-display text-base font-bold text-zinc-900">Indigenous Desi Cow Inputs</h4>
+        <p class="text-xs text-zinc-600 leading-relaxed font-normal">Use fresh cow dung and urine collected within 1–2 days. Indigenous breeds host exceptional microbial diversity.</p>
+      </div>
+      <div class="gr-card group relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-6 flex flex-col gap-3 shadow-sm hover:border-emerald-600/40 hover:shadow-lg" style="--gr-delay:0.1s;--gr-tilt:0.8deg">
+        <span class="pointer-events-none absolute -right-2 -top-6 font-display text-[92px] font-bold leading-none text-emerald-900/[0.05] transition-colors group-hover:text-emerald-600/15">02</span>
+        <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-emerald-500 to-lime-400 transition-transform duration-500 group-hover:scale-x-100"></span>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-emerald-100 flex items-center justify-center text-[#162a54] shrink-0 border border-emerald-200 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout h-5 w-5" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg></div>
+          <span class="font-mono text-xs font-bold text-emerald-800">Rule 02</span>
+        </div>
+        <h4 class="font-display text-base font-bold text-zinc-900">Living Unchlorinated Water</h4>
+        <p class="text-xs text-zinc-600 leading-relaxed font-normal">Use well, borewell, or rainwater. Chlorine in tap water kills beneficial fermentation microbes.</p>
+      </div>
+      <div class="gr-card group relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-6 flex flex-col gap-3 shadow-sm hover:border-emerald-600/40 hover:shadow-lg" style="--gr-delay:0.2s;--gr-tilt:-0.8deg">
+        <span class="pointer-events-none absolute -right-2 -top-6 font-display text-[92px] font-bold leading-none text-emerald-900/[0.05] transition-colors group-hover:text-emerald-600/15">03</span>
+        <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-emerald-500 to-lime-400 transition-transform duration-500 group-hover:scale-x-100"></span>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-emerald-100 flex items-center justify-center text-[#162a54] shrink-0 border border-emerald-200 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock h-5 w-5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></div>
+          <span class="font-mono text-xs font-bold text-emerald-800">Rule 03</span>
+        </div>
+        <h4 class="font-display text-base font-bold text-zinc-900">Clockwise Daily Stirring</h4>
+        <p class="text-xs text-zinc-600 leading-relaxed font-normal">Stir clockwise morning and evening with a wooden stick to aerate cultures and activate aerobic bacteria.</p>
+      </div>
+      <div class="gr-card group relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-6 flex flex-col gap-3 shadow-sm hover:border-emerald-600/40 hover:shadow-lg" style="--gr-delay:0.15s;--gr-tilt:0.8deg">
+        <span class="pointer-events-none absolute -right-2 -top-6 font-display text-[92px] font-bold leading-none text-emerald-900/[0.05] transition-colors group-hover:text-emerald-600/15">04</span>
+        <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-emerald-500 to-lime-400 transition-transform duration-500 group-hover:scale-x-100"></span>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-emerald-100 flex items-center justify-center text-[#162a54] shrink-0 border border-emerald-200 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house h-5 w-5" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div>
+          <span class="font-mono text-xs font-bold text-emerald-800">Rule 04</span>
+        </div>
+        <h4 class="font-display text-base font-bold text-zinc-900">Ferment in Gentle Shade</h4>
+        <p class="text-xs text-zinc-600 leading-relaxed font-normal">Keep in earthen pots, cement tanks, or plastic drums covered with breathable gunny cloth. Never use metal.</p>
+      </div>
+      <div class="gr-card group relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-6 flex flex-col gap-3 shadow-sm hover:border-emerald-600/40 hover:shadow-lg" style="--gr-delay:0.25s;--gr-tilt:-0.8deg">
+        <span class="pointer-events-none absolute -right-2 -top-6 font-display text-[92px] font-bold leading-none text-emerald-900/[0.05] transition-colors group-hover:text-emerald-600/15">05</span>
+        <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-emerald-500 to-lime-400 transition-transform duration-500 group-hover:scale-x-100"></span>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-emerald-100 flex items-center justify-center text-[#162a54] shrink-0 border border-emerald-200 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-beaker h-5 w-5" aria-hidden="true"><path d="M4.5 3h15"></path><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"></path><path d="M6 14h12"></path></svg></div>
+          <span class="font-mono text-xs font-bold text-emerald-800">Rule 05</span>
+        </div>
+        <h4 class="font-display text-base font-bold text-zinc-900">Fine Cloth Filtration</h4>
+        <p class="text-xs text-zinc-600 leading-relaxed font-normal">Always strain botanical extracts and Jeevamrutham through fine muslin cloth to avoid sprayer nozzle clogging.</p>
+      </div>
+      <div class="gr-card group relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-6 flex flex-col gap-3 shadow-sm hover:border-emerald-600/40 hover:shadow-lg" style="--gr-delay:0.35s;--gr-tilt:0.8deg">
+        <span class="pointer-events-none absolute -right-2 -top-6 font-display text-[92px] font-bold leading-none text-emerald-900/[0.05] transition-colors group-hover:text-emerald-600/15">06</span>
+        <span class="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-emerald-500 to-lime-400 transition-transform duration-500 group-hover:scale-x-100"></span>
+        <div class="flex items-center gap-3">
+          <div class="h-10 w-10 rounded-xl bg-emerald-100 flex items-center justify-center text-[#162a54] shrink-0 border border-emerald-200 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun h-5 w-5" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></div>
+          <span class="font-mono text-xs font-bold text-emerald-800">Rule 06</span>
+        </div>
+        <h4 class="font-display text-base font-bold text-zinc-900">Cool Twilight Application</h4>
+        <p class="text-xs text-zinc-600 leading-relaxed font-normal">Spray only in early morning or cool late evening. Never apply in scorching afternoon sun or rainfall.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# Hardware link: test living soil with SoiLenz 2.0 #}
+<section class="py-16 sm:py-20 bg-[#e7f4f3]">
+  <div class="container-site max-w-4xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-white px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-emerald-900 font-bold mb-6 shadow-xs"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout h-3.5 w-3.5 text-emerald-600" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg> Validate Organic Soil Intelligence</div>
+    <h2 class="display text-3xl sm:text-4xl font-bold text-emerald-950 tracking-tight">Verify Soil Organic Carbon (OC) &amp; Available NPK in 20 Minutes</h2>
+    <p class="mt-4 text-base text-emerald-900/80 max-w-2xl mx-auto leading-relaxed">Natural farming succeeds when living biology restores soil organic carbon. With SoiLenz 2.0, verify Organic Carbon, pH, EC, and 14 parameters on-site with real-time printed reports.</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a href="/#contact" data-scroll-to="contact" class="rounded-full bg-[#1E7A33] px-7 py-3.5 text-xs font-mono uppercase tracking-wider font-bold text-white shadow-md transition-all hover:bg-[#17642a] hover:scale-105">Book SoiLenz Live Demo &rarr;</a>
+      <a href="/soil-partners/" class="rounded-full border border-emerald-900/15 bg-white px-7 py-3.5 text-xs font-mono uppercase tracking-wider font-semibold text-[#162a54] transition-colors hover:bg-emerald-50">Explore 3 Field Products</a>
+    </div>
+  </div>
+</section>

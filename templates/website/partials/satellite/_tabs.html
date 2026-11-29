@@ -1,0 +1,45 @@
+{% comment %} GeoLenz Nutrient Maps / TerraMap tabs + the app recording in a phone.
+   Tab switching: static/website/js/satellite/tabs.js (data-sat-tab / data-sat-panel). {% endcomment %}
+<section class="bg-[#eaf5dc] pb-24 pt-10">
+  <div class="container-site max-w-7xl">
+    <div data-sat-tabs role="tablist" aria-label="GeoLenz views" class="relative mb-8 inline-flex flex-wrap rounded-full border border-[#162a54]/15 bg-[#fff] p-1 shadow-sm">
+      <span data-sat-tab-pill aria-hidden="true" class="sat-tab-pill absolute rounded-full bg-botanical"></span>
+      <button type="button" role="tab" id="sat-tab-maps" aria-controls="sat-panel-maps" aria-selected="true" data-sat-tab="maps"
+        class="sat-tab is-on relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+        {% include "website/partials/satellite/_icon.html" with name="layers" cls="relative h-4 w-4" %}
+        <span class="relative">GeoLenz Nutrient Maps</span>
+      </button>
+      <button type="button" role="tab" id="sat-tab-soil" aria-controls="sat-panel-soil" aria-selected="false" tabindex="-1" data-sat-tab="soil"
+        class="sat-tab relative inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+        {% include "website/partials/satellite/_icon.html" with name="history" cls="relative h-4 w-4" %}
+        <span class="relative">TerraMap · Land History</span>
+      </button>
+    </div>
+
+    {# the demo is an app "screen": its own teal panel on the light page #}
+    <div id="sat-panel-maps" role="tabpanel" aria-labelledby="sat-tab-maps" data-sat-panel="maps" class="sat-panel">
+      <div class="home-keep rounded-[32px] bg-[linear-gradient(160deg,#1f5246,#164039)] p-4 shadow-[0_40px_80px_-40px_rgba(22,42,84,0.5)] sm:p-6">
+        {% include "website/partials/satellite/_geolenz_maps.html" %}
+      </div>
+    </div>
+    <div id="sat-panel-soil" role="tabpanel" aria-labelledby="sat-tab-soil" data-sat-panel="soil" class="sat-panel" hidden>
+      <div class="home-keep rounded-[32px] bg-[linear-gradient(160deg,#1f5246,#164039)] p-4 shadow-[0_40px_80px_-40px_rgba(22,42,84,0.5)] sm:p-6">
+        {% include "website/partials/satellite/_soil_map_demo.html" %}
+      </div>
+    </div>
+
+    {# the real app, in a phone #}
+    <div class="mt-20 grid grid-cols-1 items-center gap-10 rounded-[32px] bg-[#fbf7ee] p-8 shadow-sm sm:p-12 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="eyebrow text-botanical">In the Soil Partner app</p>
+        <h2 class="display mt-4 text-3xl text-ivory sm:text-5xl">Search. Pin. Analyse.</h2>
+        <p class="mt-4 max-w-[42ch] text-ivory/70">The same flow, recorded in the app on a real field.</p>
+      </div>
+      <div data-sat-phone class="sat-phone mx-auto w-[min(64vw,250px,calc((100svh-10rem)*0.46))] rounded-[38px] bg-[#0c1411] p-2.5 shadow-[0_50px_100px_-30px_rgba(0,0,0,0.8)] lg:col-span-6">
+        <div class="relative aspect-[480/1046] overflow-hidden rounded-[30px] bg-[#000]">
+          {% include "website/partials/satellite/_app_recording.html" %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

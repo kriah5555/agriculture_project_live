@@ -1,0 +1,36 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% comment %} Growers — natural & organic regenerative farming practices  (url: /growers/)
+   Ported from the Arkashine-website design (app/growers/page.tsx). Sections are partials in
+   website/partials/growers/; behaviour in static/website/js/growers/growers.js;
+   extra styles in static/website/css/growers.css {% endcomment %}
+
+{% block title %}Natural &amp; Organic Regenerative Farming Practices · ArkaShine{% endblock %}
+{% block description %}19 field-tested natural farming protocols for smallholders and home gardeners: Jeevamrutham, Panchagavya, botanical pest sprays and bio-inoculants, with exact ingredients, dosage and preparation steps.{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'website/css/home-contact.css' %}">
+  <link rel="stylesheet" href="{% static 'website/css/growers.css' %}">
+{% endblock %}
+
+{% block body %}
+  {# zero-height #top: site.js keeps the header in its solid (light) state from the first pixel on this light page #}
+  <div id="top" aria-hidden="true"></div>
+  {% include "website/partials/_header.html" %}
+  <div class="ak-subpage min-h-screen bg-[#F1F8EF] text-[#13201B] selection:bg-emerald-200 selection:text-emerald-950 font-sans">
+    <main id="main-content" class="ak-sub-main">
+      {% include "website/partials/growers/_hero.html" %}
+      {% include "website/partials/growers/_journey.html" %}
+      {% include "website/partials/growers/_protocol_viewer.html" %}
+      {% include "website/partials/growers/_stories.html" %}
+      {% include "website/partials/growers/_rules.html" %}
+    </main>
+    {% include "website/partials/school_lab/_contact_strip.html" %}
+    {% include "website/partials/home/_contact_footer.html" %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script defer src="{% static 'website/js/home/contact.js' %}"></script>
+  <script defer src="{% static 'website/js/growers/growers.js' %}"></script>
+{% endblock %}

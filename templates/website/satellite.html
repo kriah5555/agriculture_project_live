@@ -1,0 +1,33 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% comment %} GeoLenz page — /satellite/  (TemplateView, public)
+   Design: Arkashine-website src/app/satellite/page.tsx. Like the design, this page has its own
+   slim header (back to home + GeoLenz label) and ends with the light "Contact us" strip.
+   Sections are partials in website/partials/satellite/; behaviour in static/website/js/satellite/. {% endcomment %}
+
+{% block title %}GeoLenz · Nutrient Maps &amp; Land History — ArkaShine{% endblock %}
+{% block description %}GeoLenz turns SoiLenz ticket values into field-wide nutrient maps. TerraMap adds the land's satellite history.{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'website/css/satellite.css' %}">
+{% endblock %}
+
+{% block body %}
+  <div class="home-light min-h-screen bg-[#fff] text-ivory">
+    {% include "website/partials/satellite/_header.html" %}
+    <main id="main-content">
+      {% include "website/partials/satellite/_hero.html" %}
+      {% include "website/partials/satellite/_tabs.html" %}
+    </main>
+    {% include "website/partials/satellite/_contact_strip.html" %}
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script defer src="{% static 'website/js/satellite/field-location.js' %}"></script>
+  <script defer src="{% static 'website/js/satellite/sat-tiles.js' %}"></script>
+  <script defer src="{% static 'website/js/satellite/tabs.js' %}"></script>
+  <script defer src="{% static 'website/js/satellite/geolenz-maps.js' %}"></script>
+  <script defer src="{% static 'website/js/satellite/soil-map-demo.js' %}"></script>
+  <script defer src="{% static 'website/js/satellite/app-recording.js' %}"></script>
+{% endblock %}

@@ -4,7 +4,11 @@
  * and Motion's whileInView reveals.
  *
  * Markup hooks:
- *   data-scroll-to="<id>|top"   smooth-scroll to a section
+ *   data-scroll-to="<id>|top"   smooth-scroll to a section. Put it on a link to the section's home
+ *                               URL, e.g. <a href="/#solutions" data-scroll-to="solutions">: when the
+ *                               link points at this page and the section exists, it scrolls in place;
+ *                               otherwise the browser follows the href (a <button> without href goes to
+ *                               "/#<id>"). Arriving at a page with #<id> scrolls there smoothly.
  *   data-open="<name>"          open the dialog  [data-modal="<name>"]
  *   data-close                  close the dialog it sits in (or the open one)
  *   data-login-menu / data-login-toggle    header login dropdown
@@ -50,6 +54,70 @@
     }
     if (lenis) lenis.scrollTo(y, { duration: duration || 1.8 });
     else window.scrollTo({ top: y, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
+  /** Height of the fixed site header, so a section isn't hidden under it. */
+  function headerOffset() {
+    var h = document.querySelector("[data-site-header]");
+    return h ? h.offsetHeight : 0;
+  }
+
+  /* ---------------- section links that work from any page ---------------- */
+  function samePath(a, b) {
+    var n = function (p) { return p.replace(/\/+$/, "") || "/"; };
+    return n(a) === n(b);
+  }
+
+  /**
+   * Decide what a [data-scroll-to] click does. Returns true when it scrolls on this page,
+   * false when the browser should navigate (the href, or "/#<id>" for a button).
+   */
+  function scrollsInPage(el) {
+    var id = el.getAttribute("data-scroll-to");
+    var href = el.getAttribute("href");
+    if (href) {
+      var url;
+      try { url = new URL(el.href, window.location.href); } catch (err) { return false; }
+      if (url.origin !== window.location.origin || !samePath(url.pathname, window.location.pathname)) return false;
+    }
+    if (id === "top" || document.getElementById(id)) return true;
+    if (href) return false;
+    if (samePath(window.location.pathname, "/")) return true; // homepage button, no such section: no-op
+    window.location.href = "/#" + id;
+    return false;
+  }
+
+  /** On arrival with #<id> (e.g. from a sub-page link to /#solutions), glide to that section. */
+  function initHashArrival() {
+    var id = decodeURIComponent((window.location.hash || "").slice(1));
+    if (!id || !/^[A-Za-z][\w-]*$/.test(id)) return;
+    var el = document.getElementById(id);
+    if (!el || el.closest("[data-modal]") || id === "main-content") return;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    // drop the hash so the browser stops jumping to it, start from the top, then scroll smoothly
+    var bare = window.location.pathname + window.location.search;
+    history.replaceState(history.state, "", bare);
+    window.scrollTo(0, 0);
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    var go = function () {
+      setTimeout(function () {
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+        var y = el.getBoundingClientRect().top + window.scrollY - headerOffset();
+        scrollToTarget(Math.max(0, y), 1.8);
+        history.replaceState(history.state, "", bare + "#" + id);
+      }, 150);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+  }
+
+  /** Mark nav/footer links to the current page with aria-current="page". */
+  function markCurrent() {
+    document.querySelectorAll("[data-site-header] a[href], #mobile-menu a[href], footer a[href]").forEach(function (a) {
+      var href = a.getAttribute("href");
+      if (!href || href.charAt(0) !== "/" || href.indexOf("#") !== -1 || href === "/") return;
+      if (samePath(a.pathname, window.location.pathname)) a.setAttribute("aria-current", "page");
+    });
   }
 
   /* ---------------- header: transparent over the hero, solid after ---------------- */
@@ -130,11 +198,18 @@
       var closer = e.target.closest("[data-close]");
       var opener = e.target.closest("[data-open]");
       var scroller = e.target.closest("[data-scroll-to]");
+      // section link to another page (or a modified click): let the browser navigate
+      if (scroller && (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !scrollsInPage(scroller))) {
+        if (!scroller.getAttribute("href")) e.preventDefault();
+        return;
+      }
       if (closer) closeModal(closer.closest("[data-modal]"));
       if (opener) { e.preventDefault(); openModal(opener.getAttribute("data-open")); }
       if (scroller) {
         e.preventDefault();
         var id = scroller.getAttribute("data-scroll-to");
+        // keep an arrival hash (/#field) from going stale after an in-page jump
+        if (window.location.hash) history.replaceState(history.state, "", window.location.pathname + window.location.search + (id === "top" ? "" : "#" + id));
         // let a closing menu release the scroll lock first
         setTimeout(function () { scrollToTarget(id, 1.8); }, closer ? 340 : 0);
       }
@@ -298,9 +373,11 @@
     initLoginMenu();
     initModals();
     initDemo();
+    markCurrent();
     readyFns.forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
     initReveal();
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    initHashArrival();
   }
   // deferred scripts run before DOMContentLoaded: wait so every section script has registered
   if (document.readyState === "complete") boot();

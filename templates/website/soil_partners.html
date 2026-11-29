@@ -1,0 +1,58 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% comment %} /soil-partners/  (design: src/app/soil-partners/page.tsx)
+   Partials in website/partials/soil_partners/, behaviour in static/website/js/soil_partners/,
+   styles in static/website/css/soil-partners.css. Like the design, this page has its own light
+   top bar (not the homepage header) and ends with the shared contact strip. {% endcomment %}
+
+{% block title %}Soil Partners Ecosystem | Dedicated Field Products — ArkaShine{% endblock %}
+{% block description %}LeafLENZ for plant health, HarvestLENZ for harvest grading and Carbon Intelligence for soil carbon credits — field products for ArkaShine Soil Partners.{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'website/css/soil-partners.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="sp-page min-h-screen bg-[#F1F8EF] font-sans text-[#13201B] selection:bg-emerald-200 selection:text-emerald-950">
+  {% include "website/partials/soil_partners/_topbar.html" %}
+
+  <main id="main-content">
+    {% include "website/partials/soil_partners/_hero.html" %}
+
+    {# three products #}
+    <section id="product-deep-dive" class="relative overflow-hidden bg-white py-20 sm:py-28">
+      <div class="container-site max-w-6xl space-y-24 sm:space-y-32">
+        <div class="mx-auto max-w-2xl text-center mb-16 sm:mb-24">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-900/10 bg-emerald-50 px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-emerald-800">
+            Hardware: SoiLenz 2.0 &amp; pH Bottle
+          </span>
+          <h2 class="display mt-3 text-3xl font-bold text-[#162a54] sm:text-4xl">3 Services Included with Your Hardware</h2>
+          <p class="mt-3 text-sm text-[#3f4f6b]">With our hardware SoiLenz 2.0 and pH / EC bottle, you get these 3 field intelligence services:</p>
+        </div>
+
+        {% static 'website/images/app/soil-partners/leaflenz-home.jpg' as leaf1 %}
+        {% static 'website/images/app/soil-partners/leaflenz-diagnosis.jpg' as leaf2 %}
+        {% static 'website/images/app/soil-partners/harvestlenz-home.jpg' as harv1 %}
+        {% static 'website/images/app/soil-partners/harvestlenz-result.jpg' as harv2 %}
+        {% static 'website/images/app/soil-partners/carbon-assessment.jpg' as carb1 %}
+        {% static 'website/images/app/soil-partners/carbon-metrics.jpg' as carb2 %}
+        {% include "website/partials/soil_partners/_product_story.html" with idx="01" name="LeafLENZ" tag="Plant health" line="Scan a leaf. Get the disease and the cure." icon="scan" color="#059669" soft="#d1fae5" flip=False s1src=leaf1 s1label="Scan" s2src=leaf2 s2label="Diagnosis" p1="Photo of the leaf" p2="Disease identified in seconds" p3="Organic or chemical treatment" rvalue="94.2" rdec="1" rprefix="" rsuffix="%" rtext="94.2%" rlabel="Diagnosis confidence" %}
+        {% include "website/partials/soil_partners/_product_story.html" with idx="02" name="HarvestLENZ" tag="Harvest value" line="Grade the harvest. Protect the price." icon="trending-up" color="#d97706" soft="#fef3c7" flip=True s1src=harv1 s1label="Intake" s2src=harv2 s2label="Grade" p1="Scan the fruit lot" p2="100-point quality grade" p3="Shelf-life and lot value" rvalue="75" rdec="0" rprefix="" rsuffix="/100" rtext="75/100" rlabel="Quality grade" %}
+        {% include "website/partials/soil_partners/_product_story.html" with idx="03" name="Carbon Intelligence" tag="Carbon credits" line="Turn healthy soil into carbon income." icon="award" color="#4f7d2e" soft="#e3f0d6" flip=False s1src=carb1 s1label="Farm intake" s2src=carb2 s2label="Credits" p1="Soil carbon from SoiLenz" p2="Credits per acre calculated" p3="Offset certificate issued" rvalue="65770" rdec="0" rprefix="₹" rsuffix="" rtext="₹65,770" rlabel="Sample carbon revenue" %}
+      </div>
+    </section>
+
+    {% include "website/partials/soil_partners/_partner_cta.html" %}
+  </main>
+
+  {% include "website/partials/legal/_contact_strip.html" %}
+</div>
+
+{% include "website/partials/soil_partners/_enquiry_modal.html" %}
+{% endblock %}
+
+{% block scripts %}
+  <script defer src="{% static 'website/js/soil_partners/hero.js' %}"></script>
+  <script defer src="{% static 'website/js/soil_partners/stories.js' %}"></script>
+  <script defer src="{% static 'website/js/soil_partners/enquiry.js' %}"></script>
+{% endblock %}

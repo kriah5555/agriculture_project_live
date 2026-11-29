@@ -1,0 +1,13 @@
+{% load static %}
+{% comment %} GeoLenz page header (design: the page's own sticky bar, not the homepage SiteNav). {% endcomment %}
+<header class="sticky top-0 z-50 border-b border-[#162a54]/10 bg-[#fff]/90 backdrop-blur-md">
+  <div class="container-site flex h-20 items-center justify-between">
+    <a href="/" class="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-ivory/80 hover:text-botanical" aria-label="ArkaShine — back to home">
+      {% include "website/partials/satellite/_icon.html" with name="arrow-left" cls="h-4 w-4 transition-transform group-hover:-translate-x-1" sw="1.75" %}
+      <img src="{% static 'website/images/logo/arkashine-logo-bold-transparent.png' %}" alt="ArkaShine" width="494" height="156" class="h-8 w-auto">
+    </a>
+    <span class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-botanical">
+      {% include "website/partials/satellite/_icon.html" with name="satellite" cls="h-4 w-4" %} GeoLenz
+    </span>
+  </div>
+</header>

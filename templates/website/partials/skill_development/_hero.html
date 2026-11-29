@@ -1,0 +1,25 @@
+{% load static %}
+{# hero with a real-photo collage (design: app/skill-development/page.tsx) — static #}
+<section class="relative overflow-hidden py-14 sm:py-20">
+  <div class="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-[#8CBF5F]/20 blur-[120px]"></div>
+  <div class="container-site relative grid max-w-7xl items-center gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <div class="inline-flex items-center gap-2 rounded-full border border-[#1E7A33]/25 bg-white px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#1E7A33] shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-handshake h-3.5 w-3.5" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"></path></svg> CSR initiatives</div>
+      <h1 class="display mt-6 text-[clamp(2.3rem,4.4vw,4.2rem)] font-bold leading-[1.05] tracking-tight text-[#162a54] [text-wrap:balance]">Skill development for <span class="text-[#1E7A33]">young professionals.</span></h1>
+      <p class="mt-6 max-w-[46ch] text-lg leading-relaxed text-[#13201B]/75">Our CSR programmes train rural youth in soil science and agri-tech. They learn by testing real soil with real farmers, and many go on to run their own soil-testing business.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <button type="button" data-enquiry="partner" class="inline-flex items-center gap-2 rounded-full bg-[#1E7A33] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#17642a]">Partner a CSR programme <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        <a href="#programme" data-scroll-to="programme" class="inline-flex items-center gap-2 rounded-full border border-[#162a54]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#162a54] transition-colors hover:border-[#1E7A33]">How it works</a>
+      </div>
+    </div>
+    <div class="grid grid-cols-6 grid-rows-6 gap-3 sm:gap-4 lg:col-span-7 aspect-[5/4]">
+      <figure class="relative col-span-4 row-span-4 overflow-hidden rounded-3xl shadow-xl">
+        <img src="{% static 'website/images/field-wall/ka-agri-conclave-02.webp' %}" alt="Young professionals learning to run a SoiLenz test" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+        <figcaption class="absolute bottom-3 left-3 rounded-full bg-black/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-md">Training · Karnataka</figcaption>
+      </figure>
+      <figure class="relative col-span-2 row-span-3 overflow-hidden rounded-3xl shadow-xl"><img src="{% static 'website/images/people/micro-entrepreneurs-soilenz.webp' %}" alt="Young micro-entrepreneurs standing with SoiLenz" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover object-top"></figure>
+      <figure class="relative col-span-2 row-span-3 overflow-hidden rounded-3xl shadow-xl"><img src="{% static 'website/images/field-wall/od-balasore-66.webp' %}" alt="Trainees collecting a soil sample in the field" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover object-top"></figure>
+      <figure class="relative col-span-4 row-span-2 overflow-hidden rounded-3xl shadow-xl"><img src="{% static 'website/images/field-wall/od-balasore-54.webp' %}" alt="Women farmers at a village soil camp" fetchpriority="high" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[50%_30%]"></figure>
+    </div>
+  </div>
+</section>

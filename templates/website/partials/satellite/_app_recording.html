@@ -1,0 +1,10 @@
+{% load static %}
+{% comment %} Soil Partner app screen recording (design: AppRecording). The video is drawn frame by frame onto the
+   canvas so the searched place reads "Bengaluru" — static/website/js/satellite/app-recording.js. {% endcomment %}
+<div data-app-recording class="absolute inset-0">
+  <img src="{% static 'website/video/soil-map-app-poster.webp' %}" alt="" class="absolute inset-0 h-full w-full object-cover">
+  <canvas width="480" height="1046" role="img" aria-label="Screen recording: soil map flow in the Soil Partner app"
+    class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"></canvas>
+  <video src="{% static 'website/video/soil-map-app.mp4' %}" muted loop playsinline preload="auto" aria-hidden="true"
+    class="pointer-events-none absolute h-px w-px opacity-0"></video>
+</div>

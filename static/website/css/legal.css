@@ -1,0 +1,5 @@
+/* policy pages (templates/website/partials/legal/_policy_layout.html) — rules not in the design build (site.css) */
+
+/* the policy column scrolls under a 64px sticky header; keep anchored sections clear of it */
+.ak-legal section[id] { scroll-margin-top: 6rem; }
+.ak-legal .policy-body a { overflow-wrap: anywhere; }

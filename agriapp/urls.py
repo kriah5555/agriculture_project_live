@@ -8,6 +8,10 @@ from .exportInfo import *
 from .website_api import website_enquiry
 from django.contrib.auth.decorators import login_required
 
+# Context for the public website pages served by TemplateView: the "Book a demo"
+# dialog (website/partials/_demo_modal.html) needs the same options as the homepage.
+WEBSITE_PAGE_CONTEXT = {'demo_org_types': v.WEBSITE_DEMO_ORG_TYPES}
+
 urlpatterns = [
     path('',  v.home, name = "home"),
     path('favicon.ico', RedirectView.as_view(url=static_url('website/favicon.ico'), permanent=True)),
@@ -15,7 +19,7 @@ urlpatterns = [
     path('admin-login/', v.login, name = "admin-login"),
     path('user-login/', v.login, name = "user-login"),
     path('logout/', v.logout, name = "logout"),
-    path('privacy-policy/', TemplateView.as_view(template_name="privacy_policy.html"), name = "privacy-policy"),
+    path('privacy-policy/', TemplateView.as_view(template_name='website/privacy_policy.html', extra_context=WEBSITE_PAGE_CONTEXT), name='privacy-policy'),
     path('acess_denied/', TemplateView.as_view(template_name="authapp/acess_denied.html"), name = "acess_denied"),
 
     # ── Admin-only pages (views already carry @admin_required or AdminRequiredMixin) ──
@@ -93,6 +97,15 @@ urlpatterns = [
     # ── Public / shared ──────────────────────────────────────────────────────────
     path('forgot_password/',                        v.forgot_password_request,                  name='forgot_password'),
     path('soil-partner-enquiry/',                   v.soil_partner_enquiry,                     name='soil-partner-enquiry'),
+    # Public website pages ported from the Arkashine-website project (templates/website/)
+    path('satellite/',                  TemplateView.as_view(template_name='website/satellite.html', extra_context=WEBSITE_PAGE_CONTEXT),                  name='website-satellite'),
+    path('products/',                   TemplateView.as_view(template_name='website/products.html', extra_context=WEBSITE_PAGE_CONTEXT),                   name='website-products'),
+    path('soil-partners/',              TemplateView.as_view(template_name='website/soil_partners.html', extra_context=WEBSITE_PAGE_CONTEXT),              name='website-soil-partners'),
+    path('growers/',                    TemplateView.as_view(template_name='website/growers.html', extra_context=WEBSITE_PAGE_CONTEXT),                    name='website-growers'),
+    path('school-innovation-lab/',      TemplateView.as_view(template_name='website/school_innovation_lab.html', extra_context=WEBSITE_PAGE_CONTEXT),      name='website-school-innovation-lab'),
+    path('skill-development/',          TemplateView.as_view(template_name='website/skill_development.html', extra_context=WEBSITE_PAGE_CONTEXT),          name='website-skill-development'),
+    path('shipping-policy/',            TemplateView.as_view(template_name='website/shipping_policy.html', extra_context=WEBSITE_PAGE_CONTEXT),            name='website-shipping-policy'),
+    path('cancellation-refund-policy/', TemplateView.as_view(template_name='website/cancellation_refund_policy.html', extra_context=WEBSITE_PAGE_CONTEXT), name='website-cancellation-refund-policy'),
     path('website-enquiry/',                        website_enquiry,                            name='website-enquiry'),
     path('devise_user_details/',                    login_required(TemplateView.as_view(template_name="agriapp/devise_user_details.html")), name="devise_user_details"),
 

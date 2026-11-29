@@ -1,0 +1,96 @@
+/* /soil-partners page (templates/website/soil_partners.html) — styles the design did with Motion
+ * or with arbitrary classes that are not in the design build (site.css). Prefix: sp- */
+
+/* ---------- hero ---------- */
+.sp-dots {
+  background-image: radial-gradient(rgba(5, 150, 105, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 50%, #000, transparent 70%);
+  mask-image: radial-gradient(ellipse at 70% 50%, #000, transparent 70%);
+}
+
+/* entry: badge fades up, headline words spring up, product list slides in (delay = --d) */
+@keyframes sp-up14 { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes sp-up30 { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes sp-left20 { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: none; } }
+html.js .sp-in-up { animation: sp-up14 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+html.js .sp-word { animation: sp-up30 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) var(--d, 0s) both; }
+html.js .sp-in-left { animation: sp-left20 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both; }
+
+/* outer orbit ring: tilted ellipse that turns once every 40s */
+@keyframes sp-ring { to { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(360deg); } }
+.sp-ring { transform: translate(-50%, -50%) rotateX(72deg); animation: sp-ring 40s linear infinite; }
+
+/* hub pulse */
+@keyframes sp-pulse { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.2); opacity: 0; } }
+.sp-pulse { animation: sp-pulse 2.4s ease-out infinite; }
+
+/* scan line on the front phone */
+@keyframes sp-scan { from { top: -15%; } to { top: 110%; } }
+.sp-scan { animation: sp-scan 1.6s ease-in-out infinite; }
+
+/* progress bar of the product in front (restarted by hero.js on every turn) */
+@keyframes sp-bar { from { width: 0; } to { width: 100%; } }
+.sp-bar-fill { width: 0; animation: sp-bar 3.8s linear forwards; }
+
+/* phones are positioned every frame by hero.js */
+[data-sp-phone] { will-change: transform, opacity; }
+
+/* ---------- product stories ---------- */
+/* text: slides in from the side (x = -30px * --from) when 40% visible */
+html.js .sp-text { opacity: 0; transform: translateX(calc(-30px * var(--from, 1))); transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
+html.js .sp-text.is-in { opacity: 1; transform: none; }
+html.js .sp-point { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease var(--d, 0s), transform 0.5s ease var(--d, 0s); }
+html.js .sp-text.is-in .sp-point { opacity: 1; transform: none; }
+
+/* phones: swing in from the side in 3D, then rest at a slight angle; straighten on hover */
+.sp-par { transform-style: preserve-3d; will-change: transform; }
+.sp-par:hover { z-index: 5 !important; }
+.sp-phone {
+  transform: translateX(var(--x1)) rotateY(var(--ry1)) rotateZ(var(--rz1));
+  transition: transform 1.4s cubic-bezier(0.25, 1.15, 0.4, 1) var(--delay, 0s), opacity 0.8s ease var(--delay, 0s);
+}
+html.js .sp-phone { opacity: 0; transform: translateX(var(--x0)) rotateY(var(--ry0)); }
+html.js .sp-story.is-shown .sp-phone { opacity: 1; transform: translateX(var(--x1)) rotateY(var(--ry1)) rotateZ(var(--rz1)); }
+.sp-story.is-shown .sp-par:hover .sp-phone,
+html.js .sp-story.is-shown .sp-par:hover .sp-phone { transform: translateX(var(--x1)) scale(1.05); transition-duration: 0.6s; transition-delay: 0s; }
+
+/* dashed ring behind the phones turns once every 50s */
+@keyframes sp-spin { to { transform: rotate(360deg); } }
+.sp-spin { animation: sp-spin 50s linear infinite; }
+
+/* scan sweep on the first phone: 2.2s sweep + 0.6s pause */
+@keyframes sp-scan2 { 0% { top: -10%; } 78.6%, 100% { top: 105%; } }
+.sp-scan2 { top: -10%; animation: sp-scan2 2.8s ease-in-out infinite; }
+
+/* result chip: pops out (spring), then floats */
+@keyframes sp-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+html.js .sp-chip { opacity: 0; scale: 0.5; translate: 0 20px; transition: opacity 0.4s ease 0.7s, scale 0.6s cubic-bezier(0.34, 1.8, 0.64, 1) 0.7s, translate 0.5s ease 0.7s; }
+html.js .sp-story.is-shown .sp-chip { opacity: 1; scale: 1; translate: 0 0; animation: sp-float 4s ease-in-out 1.2s infinite; }
+
+/* ---------- enquiry dialog (design: EnquiryButton) ---------- */
+.ak-modal .sp-dialog { transform: translateY(30px) scale(0.97); }
+.ak-modal.is-open .sp-dialog { transform: none; transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.sp-input {
+  display: block;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(6, 78, 59, 0.15);
+  background: #f4faf1;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #13201b;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sp-input::placeholder { color: #8a9690; }
+.sp-input:focus { border-color: #059669; outline: none; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15); }
+textarea.sp-input { min-height: 96px; resize: vertical; }
+@keyframes sp-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.sp-pop { animation: sp-pop 0.5s cubic-bezier(0.34, 1.7, 0.64, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .sp-in-up, html.js .sp-word, html.js .sp-in-left, .sp-ring, .sp-pulse, .sp-scan, .sp-spin, .sp-scan2, .sp-pop, html.js .sp-story.is-shown .sp-chip { animation: none !important; }
+  .sp-bar-fill { animation: none; width: 100%; }
+  html.js .sp-text, html.js .sp-point, html.js .sp-phone, html.js .sp-chip { transition: none !important; }
+}

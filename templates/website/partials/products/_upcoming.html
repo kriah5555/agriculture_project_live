@@ -1,0 +1,82 @@
+{% load static %}
+{% comment %} "Coming soon" band (design: ProductsShowcase › UPCOMING).
+   Reveal, connecting line: static/website/js/products/products.js · float/hover: products.css
+   "Notify me" opens the shared enquiry dialog (site.js data-open="demo"). {% endcomment %}
+<section class="relative overflow-hidden bg-[#12352f] py-20 text-[#fff] sm:py-28" aria-labelledby="upcoming-title">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_10%,rgba(140,191,95,0.2),transparent_55%)]"></div>
+  <div class="container-site relative">
+    <p class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#a7d48a]">Coming soon</p>
+    <h2 id="upcoming-title" class="display mt-3 text-[clamp(2.2rem,4.4vw,4rem)] leading-none">What&rsquo;s next from ArkaShine.</h2>
+
+    <div class="relative mt-12 grid grid-cols-1 gap-6 md:grid-cols-3" data-pp-stagger="0.12">
+      <span aria-hidden="true" class="pp-reveal absolute left-[8%] right-[8%] top-[118px] hidden h-px origin-left bg-gradient-to-r from-[#f59e0b] via-[#a78bfa] to-[#38bdf8] md:block" data-pp-rv="line"></span>
+
+      {# Soil Sparsh #}
+      <div class="pp-reveal pp-up-wrap flex" data-pp-rv="rise">
+        <article class="pp-up-card relative flex flex-1 flex-col overflow-hidden rounded-[26px] border border-white/15 bg-white/[0.06] backdrop-blur-sm">
+          <div class="relative aspect-[4/3] overflow-hidden" style="background:radial-gradient(circle at 50% 40%, #f59e0b33, transparent 70%)">
+            <img src="{% static 'website/images/products/soil-sparsh.webp' %}" alt="Soil Sparsh (coming soon)" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[50%_40%]">
+            {% include "website/partials/products/_upcoming_badge.html" %}
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="font-display text-2xl font-bold">Soil Sparsh</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-[#fff]/80">A plug-in field probe that shows soil moisture, soil temperature, air temperature and sunlight at a glance.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#fff]/90">Moisture</span>
+              <span class="rounded-full border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#fff]/90">Soil temp</span>
+              <span class="rounded-full border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#fff]/90">Air temp</span>
+              <span class="rounded-full border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#fff]/90">Light</span>
+            </div>
+            {% include "website/partials/products/_notify_button.html" %}
+          </div>
+        </article>
+      </div>
+
+      {# Soil Life #}
+      <div class="pp-reveal pp-up-wrap flex" data-pp-rv="rise">
+        <article class="pp-up-card relative flex flex-1 flex-col overflow-hidden rounded-[26px] border border-white/15 bg-white/[0.06] backdrop-blur-sm">
+          <div class="relative aspect-[4/3] overflow-hidden" style="background:radial-gradient(circle at 50% 40%, #a78bfa33, transparent 70%)">
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <span class="pp-float flex h-20 w-20 items-center justify-center rounded-3xl text-[#fff] shadow-lg" style="background:linear-gradient(135deg, #a78bfa, #a78bfa99)">
+                {% include "website/partials/products/_icon.html" with name="microscope" cls="h-9 w-9" sw="1.5" %}
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#fff]/75">Photo coming soon</span>
+            </div>
+            {% include "website/partials/products/_upcoming_badge.html" %}
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="font-display text-2xl font-bold">Soil Life</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-[#fff]/80">Insight into the living side of soil — biology, microbial activity and organic matter health.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#fff]/90">Soil biology</span>
+            </div>
+            {% include "website/partials/products/_notify_button.html" %}
+          </div>
+        </article>
+      </div>
+
+      {# Water Testing Device #}
+      <div class="pp-reveal pp-up-wrap flex" data-pp-rv="rise">
+        <article class="pp-up-card relative flex flex-1 flex-col overflow-hidden rounded-[26px] border border-white/15 bg-white/[0.06] backdrop-blur-sm">
+          <div class="relative aspect-[4/3] overflow-hidden" style="background:radial-gradient(circle at 50% 40%, #38bdf833, transparent 70%)">
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <span class="pp-float flex h-20 w-20 items-center justify-center rounded-3xl text-[#fff] shadow-lg" style="background:linear-gradient(135deg, #38bdf8, #38bdf899)">
+                {% include "website/partials/products/_icon.html" with name="droplets" cls="h-9 w-9" sw="1.5" %}
+              </span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-[#fff]/75">Photo coming soon</span>
+            </div>
+            {% include "website/partials/products/_upcoming_badge.html" %}
+          </div>
+          <div class="flex flex-1 flex-col p-5">
+            <h3 class="font-display text-2xl font-bold">Water Testing Device</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-[#fff]/80">Quick quality checks for irrigation and drinking water in the field.</p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="rounded-full border border-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-[#fff]/90">Water quality</span>
+            </div>
+            {% include "website/partials/products/_notify_button.html" %}
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

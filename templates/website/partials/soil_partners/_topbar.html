@@ -1,0 +1,14 @@
+{% load static %}
+{% comment %} /soil-partners top bar (design: the page's own sticky header in src/app/soil-partners/page.tsx):
+   back-to-home logo + "Become a partner" jump to #partner-inquiry. {% endcomment %}
+<header class="sticky top-0 z-50 border-b border-emerald-900/10 bg-[#F1F8EF]/90 backdrop-blur-md">
+  <div class="container-site flex h-20 items-center justify-between">
+    <a href="/" class="group inline-flex items-center gap-2.5 transition-transform hover:scale-105" aria-label="Back to ArkaShine Home">
+      {% include "website/partials/legal/_icon.html" with i="arrow-left" c="h-4 w-4 text-emerald-900 transition-transform duration-300 group-hover:-translate-x-1" w="1.75" %}
+      <img src="{% static 'website/images/logo/arkashine-logo-bold-transparent.png' %}" alt="ArkaShine" width="494" height="156" class="h-8 w-auto object-contain">
+    </a>
+    <a href="#partner-inquiry" data-scroll-to="partner-inquiry" class="rounded-full bg-[#1E7A33] px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white transition-all duration-300 hover:scale-105 hover:bg-[#17642a]">
+      Become a partner
+    </a>
+  </div>
+</header>

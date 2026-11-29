@@ -1,0 +1,63 @@
+/*
+ * /growers/ page (templates/website/growers.html) — styles the compiled site.css
+ * doesn't cover: things the design animated with Motion, and the sub-page offset.
+ */
+
+/* ---------- sub-page shell: content starts below the fixed site header ---------- */
+.ak-sub-main { padding-top: 68px; }
+@media (min-width: 48rem) { .ak-sub-main { padding-top: 5rem; } }
+
+/* ---------- methods journey (MethodsJourney) ---------- */
+.mj-pop { transform-origin: 50% 50%; }
+html.js .mj-step .mj-pop { opacity: 0; transform: translateY(30px) scale(0.3); }
+html.js .mj-step.is-in .mj-pop {
+  opacity: 1; transform: none;
+  transition: opacity 0.35s ease var(--mj-delay, 0s), transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--mj-delay, 0s);
+}
+html.js .mj-step.is-in:hover .mj-pop { transform: scale(1.12); transition-delay: 0s; }
+.mj-halo { display: none; }
+.mj-step.is-selected .mj-halo { display: block; }
+.mj-disc { box-shadow: 0 12px 28px -8px rgba(19, 32, 27, 0.4); }
+.mj-step:hover .mj-disc { box-shadow: 0 18px 40px -8px rgba(19, 32, 27, 0.55); }
+.mj-step.is-selected .mj-disc {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 6px var(--color-emerald-500, #00bb7f), 0 16px 36px rgba(19, 32, 27, 0.5);
+}
+.mj-step.is-selected .mj-name { color: var(--color-emerald-700, #007956); text-decoration: underline; text-underline-offset: 2px; }
+.mj-step:focus-visible .mj-disc { outline: 3px solid #1e7a33; outline-offset: 3px; }
+
+/* ---------- protocol viewer (LivingProtocolViewer) ---------- */
+.pv-tab { background: var(--color-emerald-50, #ecfdf5); color: #162a54; }
+.pv-tab:hover { background: var(--color-emerald-100, #d0fae5); }
+.pv-tab[aria-pressed="true"] { background: #1e7a33; color: #fff; transform: scale(1.05); box-shadow: 0 1px 2px 0 #0000000d; }
+.pv-app { background: #fff; color: var(--color-emerald-900, #004e3b); border: 1px solid var(--color-emerald-200, #a4f4cf); }
+.pv-app[aria-pressed="true"] { background: var(--color-emerald-800, #005f46); color: #fff; border-color: transparent; box-shadow: 0 1px 2px 0 #0000000d; }
+.pv-panel.is-entering { animation: pv-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.pv-panel.is-leaving { animation: pv-out 0.18s ease-in both; }
+@keyframes pv-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes pv-out { to { opacity: 0; transform: translateY(-16px); } }
+.pv-ing.is-pop { animation: pv-pop 0.3s ease calc(var(--i, 0) * 30ms) both; }
+@keyframes pv-pop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
+[data-zoom][role="button"]:focus-visible { outline: 3px solid #1e7a33; outline-offset: 3px; }
+
+/* ---------- grower field guides: accordion (GrowerStories) ---------- */
+.gs-acc { border-color: rgb(22 42 84 / 0.1); }
+.gs-acc:hover { background: #fbf7ee; }
+.gs-acc[aria-expanded="true"] { border-color: transparent; background: var(--soft); }
+.gs-acc[aria-expanded="true"] .gs-plus { transform: rotate(45deg); }
+.gs-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.3s ease, opacity 0.3s ease; }
+.gs-panel.is-open { grid-template-rows: 1fr; opacity: 1; }
+.gs-panel > div { min-height: 0; }
+
+/* ---------- golden rules: flip up into place, tilt on hover ---------- */
+.gr-card { transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease; }
+html.js .gr-card { opacity: 0; }
+html.js .gr-card.is-in { opacity: 1; animation: gr-in 0.9s cubic-bezier(0.34, 1.35, 0.64, 1) var(--gr-delay, 0s) backwards; }
+@keyframes gr-in { from { opacity: 0; transform: perspective(800px) translateY(30px) rotateX(-25deg); } to { opacity: 1; transform: perspective(800px); } }
+.gr-card:hover { transform: perspective(800px) translateY(-8px) rotate(var(--gr-tilt, 0deg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .mj-step .mj-pop, html.js .gr-card { opacity: 1; transform: none; animation: none; transition: none; }
+  .mj-halo, .pv-ing.is-pop, .pv-panel.is-entering, .pv-panel.is-leaving { animation: none !important; }
+  .gs-panel { transition: none; }
+}

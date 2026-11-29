@@ -1,0 +1,63 @@
+{% load static %}
+{% comment %} Soil Partners hero (design: components/partners/PartnersHero.tsx).
+   SoiLenz hub at the centre, three product phones orbiting it on a tilted 3D ring; the list on the
+   left follows the front phone and can pick one. Behaviour: static/website/js/soil_partners/hero.js
+   ([data-sp-orbit] stage, [data-sp-phone] phones, [data-sp-pick] list buttons). {% endcomment %}
+<section class="relative overflow-hidden bg-[#F1F8EF] pb-16 pt-12 lg:pb-20 lg:pt-16">
+  <div class="sp-dots pointer-events-none absolute inset-0 opacity-50"></div>
+
+  <div class="container-site relative z-10 grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <div class="sp-in-up inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-white px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-900 shadow-sm">
+        {% include "website/partials/legal/_icon.html" with i="smartphone" c="h-3.5 w-3.5 text-emerald-600" %} Soil Partners
+      </div>
+      <h1 class="display mt-6 text-[clamp(2.4rem,4.8vw,4.6rem)] font-bold leading-[1.05] tracking-tight text-emerald-950 [text-wrap:balance]">
+        <span class="sp-word mr-[0.25em] inline-block" style="--d:.1s">One</span><span class="sp-word mr-[0.25em] inline-block" style="--d:.18s">soil</span><span class="sp-word mr-[0.25em] inline-block" style="--d:.26s">test.</span><br>
+        <span class="sp-word mr-[0.25em] inline-block text-emerald-700" style="--d:.4s">Three</span><span class="sp-word mr-[0.25em] inline-block text-emerald-700" style="--d:.48s">new</span><span class="sp-word mr-[0.25em] inline-block text-emerald-700" style="--d:.56s">services.</span>
+      </h1>
+      <p class="mt-5 max-w-[44ch] text-base leading-relaxed text-emerald-900/75 sm:text-lg">
+        With our hardware SoiLenz 2.0 and pH / EC bottle, you get these 3 services: Plant health (LeafLENZ), harvest grading (HarvestLENZ) and carbon credits (Carbon Intelligence) — for soil entrepreneurs and FPOs.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-2.5">
+        {% include "website/partials/soil_partners/_hero_pick.html" with n="0" name="LeafLENZ" tag="Plant health" color="#059669" icon="scan" d=".6s" on=True %}
+        {% include "website/partials/soil_partners/_hero_pick.html" with n="1" name="HarvestLENZ" tag="Harvest value" color="#b45309" icon="trending-up" d=".7s" %}
+        {% include "website/partials/soil_partners/_hero_pick.html" with n="2" name="Carbon Intelligence" tag="Carbon credits" color="#4f7d2e" icon="award" d=".8s" %}
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#partner-inquiry" data-scroll-to="partner-inquiry" class="rounded-full bg-[#1E7A33] px-6 py-3.5 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:scale-105 hover:bg-[#17642a]">
+          Become a partner
+        </a>
+        <a href="#product-deep-dive" data-scroll-to="product-deep-dive" class="inline-flex items-center gap-2 rounded-full border border-emerald-900/15 bg-white px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#162a54] transition hover:bg-emerald-50">
+          {% include "website/partials/legal/_icon.html" with i="layers" c="h-4 w-4 text-emerald-700" %} See the products
+        </a>
+      </div>
+    </div>
+
+    {# orbit stage #}
+    <div data-sp-stage class="relative h-[520px] lg:col-span-7" style="perspective:1400px">
+      <div data-sp-orbit class="absolute inset-0" style="transform-style:preserve-3d">
+        <div class="absolute left-1/2 top-[80%] h-[220px] w-[min(560px,92%)] rounded-[50%] border-2 border-dashed border-emerald-700/20" style="transform:translate(-50%,-50%) rotateX(72deg)"></div>
+        <div class="sp-ring absolute left-1/2 top-[80%] h-[300px] w-[min(700px,100%)] rounded-[50%] border border-emerald-600/15"></div>
+
+        {# hub #}
+        <div class="absolute left-1/2 top-[95%] z-[500] -translate-x-1/2 -translate-y-1/2">
+          <span class="sp-pulse absolute inset-0 rounded-full bg-emerald-400/30"></span>
+          <span class="relative flex h-24 w-24 flex-col items-center justify-center rounded-full border-4 border-white bg-gradient-to-br from-emerald-600 to-emerald-800 text-white shadow-[0_20px_40px_-12px_rgba(6,78,59,0.6)] text-center px-1">
+            {% include "website/partials/legal/_icon.html" with i="sprout" c="h-6 w-6" w="1.6" %}
+            <span class="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-wider leading-tight">SoiLenz 2.0 + pH Bottle</span>
+          </span>
+        </div>
+
+        {# orbiting phones (positions set by hero.js; the initial styles match angle 0) #}
+        {% static 'website/images/app/soil-partners/leaflenz-diagnosis.jpg' as s0 %}
+        {% static 'website/images/app/soil-partners/harvestlenz-result.jpg' as s1 %}
+        {% static 'website/images/app/soil-partners/carbon-metrics.jpg' as s2 %}
+        {% include "website/partials/soil_partners/_orbit_phone.html" with n="0" name="LeafLENZ" src=s0 color="#059669" style="transform:translate(0px,30px) scale(1.05) rotateY(0deg);opacity:1;z-index:360" on=True %}
+        {% include "website/partials/soil_partners/_orbit_phone.html" with n="1" name="HarvestLENZ" src=s1 color="#b45309" style="transform:translate(199px,-15px) scale(0.73) rotateY(-24deg);opacity:0.66;z-index:120" %}
+        {% include "website/partials/soil_partners/_orbit_phone.html" with n="2" name="Carbon Intelligence" src=s2 color="#4f7d2e" style="transform:translate(-199px,-15px) scale(0.73) rotateY(24deg);opacity:0.66;z-index:120" %}
+      </div>
+    </div>
+  </div>
+</section>

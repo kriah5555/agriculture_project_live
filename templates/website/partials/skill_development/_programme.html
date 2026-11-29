@@ -1,0 +1,82 @@
+{% load static %}
+{# four pillars + how a programme runs (design: app/skill-development/page.tsx) — static #}
+<section class="bg-white py-20 sm:py-28">
+  <div class="container-site max-w-7xl">
+    <p class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#1E7A33]">What the programme covers</p>
+    <h2 class="display mt-3 max-w-[22ch] text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-tight tracking-tight text-[#162a54]">Learn it. Do it. Earn from it.</h2>
+    <div class="mt-12 grid gap-6 sm:grid-cols-2">
+      <article class="group overflow-hidden rounded-3xl border border-[#162a54]/10 bg-[#F1F8EF] shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl">
+        <div class="relative aspect-[16/10] overflow-hidden"><img src="{% static 'website/images/field-wall/ka-agri-conclave-03.webp' %}" alt="Young professionals learning about SoiLenz from the ArkaShine team" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-105"></div>
+        <div class="flex gap-4 p-6">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1E7A33] text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap h-5 w-5" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></span>
+          <div><h3 class="font-display text-xl font-bold text-[#162a54]">Skill development</h3><p class="mt-1.5 leading-relaxed text-[#13201B]/75">Young professionals learn soil science and agri-tech, from soil basics to reading a full nutrient report.</p></div>
+        </div>
+      </article>
+      <article class="group overflow-hidden rounded-3xl border border-[#162a54]/10 bg-[#F1F8EF] shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl">
+        <div class="relative aspect-[16/10] overflow-hidden"><img src="{% static 'website/images/field-wall/od-balasore-66.webp' %}" alt="Trainees collecting a soil sample from a farm in Arangapantei, Odisha" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-105"></div>
+        <div class="flex gap-4 p-6">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1E7A33] text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shovel h-5 w-5" aria-hidden="true"><path d="M21.56 4.56a1.5 1.5 0 0 1 0 2.122l-.47.47a3 3 0 0 1-4.212-.03 3 3 0 0 1 0-4.243l.44-.44a1.5 1.5 0 0 1 2.121 0z"></path><path d="M3 22a1 1 0 0 1-1-1v-3.586a1 1 0 0 1 .293-.707l3.355-3.355a1.205 1.205 0 0 1 1.704 0l3.296 3.296a1.205 1.205 0 0 1 0 1.704l-3.355 3.355a1 1 0 0 1-.707.293z"></path><path d="m9 15 7.879-7.878"></path></svg></span>
+          <div><h3 class="font-display text-xl font-bold text-[#162a54]">Hands-on soil testing</h3><p class="mt-1.5 leading-relaxed text-[#13201B]/75">Trainees collect real samples in the field and run every step of the test on SoiLenz 2.0 themselves.</p></div>
+        </div>
+      </article>
+      <article class="group overflow-hidden rounded-3xl border border-[#162a54]/10 bg-[#F1F8EF] shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl">
+        <div class="relative aspect-[16/10] overflow-hidden"><img src="{% static 'website/images/people/micro-entrepreneurs-soilenz.webp' %}" alt="Young micro-entrepreneurs standing with the SoiLenz soil testing kit and reagents" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-105"></div>
+        <div class="flex gap-4 p-6">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1E7A33] text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-store h-5 w-5" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"></path><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"></path><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"></path></svg></span>
+          <div><h3 class="font-display text-xl font-bold text-[#162a54]">Supporting micro-entrepreneurs</h3><p class="mt-1.5 leading-relaxed text-[#13201B]/75">Trained youth can become Soil Partners and run a soil-testing service for farmers in their own village.</p></div>
+        </div>
+      </article>
+      <article class="group overflow-hidden rounded-3xl border border-[#162a54]/10 bg-[#F1F8EF] shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl">
+        <div class="relative aspect-[16/10] overflow-hidden"><img src="{% static 'website/images/field-wall/od-balasore-70.webp' %}" alt="A field camp: discussing soil results with farmers in Nilagiri, Odisha" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-105"></div>
+        <div class="flex gap-4 p-6">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#1E7A33] text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tent h-5 w-5" aria-hidden="true"><path d="M3.5 21 14 3"></path><path d="M20.5 21 10 3"></path><path d="M15.5 21 12 15l-3.5 6"></path><path d="M2 21h20"></path></svg></span>
+          <div><h3 class="font-display text-xl font-bold text-[#162a54]">Field camps with farmers</h3><p class="mt-1.5 leading-relaxed text-[#13201B]/75">Programmes end in village camps, so trainees learn by doing and farmers get answers on the spot.</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="programme" class="bg-[#12352f] py-20 text-white sm:py-28">
+  <div class="container-site max-w-7xl">
+    <p class="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#a7d48a]">How a programme runs</p>
+    <h2 class="display mt-3 text-[clamp(2rem,3.6vw,3.2rem)] font-bold leading-tight tracking-tight">From trainee to young professional.</h2>
+    <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <li class="relative rounded-3xl border border-white/12 bg-white/[0.05] p-6">
+        <span class="font-mono text-xs text-[#a7d48a]">01</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open mt-4 h-7 w-7 text-[#8CBF5F]" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg>
+        <h3 class="mt-4 font-display text-lg font-bold">Learn</h3>
+        <p class="mt-1 text-sm leading-relaxed text-white/75">Soil basics, nutrients and the Soil Health Card.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-[#8CBF5F] lg:block" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </li>
+      <li class="relative rounded-3xl border border-white/12 bg-white/[0.05] p-6">
+        <span class="font-mono text-xs text-[#a7d48a]">02</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shovel mt-4 h-7 w-7 text-[#8CBF5F]" aria-hidden="true"><path d="M21.56 4.56a1.5 1.5 0 0 1 0 2.122l-.47.47a3 3 0 0 1-4.212-.03 3 3 0 0 1 0-4.243l.44-.44a1.5 1.5 0 0 1 2.121 0z"></path><path d="M3 22a1 1 0 0 1-1-1v-3.586a1 1 0 0 1 .293-.707l3.355-3.355a1.205 1.205 0 0 1 1.704 0l3.296 3.296a1.205 1.205 0 0 1 0 1.704l-3.355 3.355a1 1 0 0 1-.707.293z"></path><path d="m9 15 7.879-7.878"></path></svg>
+        <h3 class="mt-4 font-display text-lg font-bold">Sample</h3>
+        <p class="mt-1 text-sm leading-relaxed text-white/75">Collect, dry and sieve soil the right way.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-[#8CBF5F] lg:block" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </li>
+      <li class="relative rounded-3xl border border-white/12 bg-white/[0.05] p-6">
+        <span class="font-mono text-xs text-[#a7d48a]">03</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flask-conical mt-4 h-7 w-7 text-[#8CBF5F]" aria-hidden="true"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"></path><path d="M6.453 15h11.094"></path><path d="M8.5 2h7"></path></svg>
+        <h3 class="mt-4 font-display text-lg font-bold">Test</h3>
+        <p class="mt-1 text-sm leading-relaxed text-white/75">Run SoiLenz 2.0 and the pH/EC bottle.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-[#8CBF5F] lg:block" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </li>
+      <li class="relative rounded-3xl border border-white/12 bg-white/[0.05] p-6">
+        <span class="font-mono text-xs text-[#a7d48a]">04</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users mt-4 h-7 w-7 text-[#8CBF5F]" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>
+        <h3 class="mt-4 font-display text-lg font-bold">Advise</h3>
+        <p class="mt-1 text-sm leading-relaxed text-white/75">Read the report and explain it to farmers.</p>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-[#8CBF5F] lg:block" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </li>
+      <li class="relative rounded-3xl border border-white/12 bg-white/[0.05] p-6">
+        <span class="font-mono text-xs text-[#a7d48a]">05</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-store mt-4 h-7 w-7 text-[#8CBF5F]" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"></path><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"></path><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"></path></svg>
+        <h3 class="mt-4 font-display text-lg font-bold">Earn</h3>
+        <p class="mt-1 text-sm leading-relaxed text-white/75">Start a village soil-testing micro-enterprise.</p>
+        
+      </li>
+    </ol>
+  </div>
+</section>

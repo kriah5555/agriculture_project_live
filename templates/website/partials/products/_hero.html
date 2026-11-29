@@ -1,0 +1,63 @@
+{% load static %}
+{% comment %} Products hero (design: ProductsShowcase › hero + HeroCarousel).
+   Behaviour: static/website/js/products/products.js (carousel autoplay every 3.8s, dots).
+   Intro animations are CSS keyframes in static/website/css/products.css (.pp-intro-*). {% endcomment %}
+<section class="relative overflow-hidden py-14 sm:py-20" aria-label="Our products">
+  <div aria-hidden="true" class="pointer-events-none absolute -right-32 top-0 h-[460px] w-[460px] rounded-full bg-[#cfe8b4]/60 blur-[120px]"></div>
+  <div class="container-site relative grid items-center gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <p class="pp-intro-up font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#1E7A33]">Our products</p>
+      <h1 class="pp-intro-rise display mt-4 text-[clamp(2.6rem,6vw,5.4rem)] leading-[0.98]">
+        Made in India.<br>
+        <span class="font-light">Built for every field.</span>
+      </h1>
+      <p class="pp-intro-fade mt-5 max-w-[46ch] text-lg text-[#3f4f6b]">
+        ArkaShine designs and manufactures soil intelligence devices. Two are in the field today, and more are on the way.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-2">
+        <span class="pp-intro-pop rounded-full px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em] bg-[#1E7A33] text-[#fff]" style="--pp-d:0.4s">4 available now</span>
+        <span class="pp-intro-pop rounded-full px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em] border border-[#162a54]/15 bg-[#fff] text-[#162a54]" style="--pp-d:0.5s">3 coming soon</span>
+        <span class="pp-intro-pop rounded-full px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em] border border-[#162a54]/15 bg-[#fff] text-[#162a54]" style="--pp-d:0.6s">4 granted patents</span>
+      </div>
+    </div>
+
+    <div class="pp-intro-card lg:col-span-6">
+      {# HeroCarousel #}
+      <div class="relative mx-auto aspect-[4/3] w-full max-w-[620px]" data-pp-carousel aria-roledescription="carousel" aria-label="ArkaShine products">
+        <div aria-hidden="true" class="absolute inset-0 rounded-[28px] border border-[#162a54]/10 bg-[#fff] shadow-sm" style="transform:translate(28px,-28px) rotate(4deg);opacity:.5"></div>
+        <div aria-hidden="true" class="absolute inset-0 rounded-[28px] border border-[#162a54]/10 bg-[#fff] shadow-sm" style="transform:translate(14px,-14px) rotate(2deg);opacity:.75"></div>
+        <div class="absolute inset-0 overflow-hidden rounded-[28px] transition-colors duration-500 shadow-[0_40px_80px_-40px_rgba(22,42,84,0.6)] bg-[#0b2a28]" data-pp-stage>
+          <div class="pp-slide absolute inset-0 flex items-center justify-center is-active" data-pp-slide data-name="SoiLenz 2.0" data-tag="Available now" data-light="0">
+            <img src="{% static 'website/images/products/soillenz-2-studio.webp' %}" alt="SoiLenz 2.0" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high">
+          </div>
+          <div class="pp-slide absolute inset-0 flex items-center justify-center" data-pp-slide data-name="pH / EC Bottle" data-tag="Available now" data-light="0" aria-hidden="true">
+            <img src="{% static 'website/images/products/ph-ec-bottle.webp' %}" alt="pH / EC Bottle" class="absolute inset-0 h-full w-full object-cover">
+          </div>
+          <div class="pp-slide absolute inset-0 flex items-center justify-center" data-pp-slide data-name="Universal Extractant – Acidic Soils" data-tag="Available now" data-light="1" aria-hidden="true">
+            <img src="{% static 'website/images/products/universal-extractant-acidic-nobg.webp' %}" alt="Universal Extractant – Acidic Soils" class="absolute inset-0 h-full w-full object-contain p-6 sm:p-8">
+          </div>
+          <div class="pp-slide absolute inset-0 flex items-center justify-center" data-pp-slide data-name="Universal Extractant – Alkaline Soils" data-tag="Available now" data-light="1" aria-hidden="true">
+            <img src="{% static 'website/images/products/universal-extractant-alkaline-nobg.webp' %}" alt="Universal Extractant – Alkaline Soils" class="absolute inset-0 h-full w-full object-contain p-6 sm:p-8">
+          </div>
+          <div class="pp-slide absolute inset-0 flex items-center justify-center" data-pp-slide data-name="Soil Sparsh" data-tag="Coming soon" data-light="0" aria-hidden="true">
+            <img src="{% static 'website/images/products/soil-sparsh.webp' %}" alt="Soil Sparsh" class="absolute inset-0 h-full w-full object-cover">
+          </div>
+
+          <div class="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/80 via-black/40 to-transparent p-5">
+            <div class="pp-caption" data-pp-caption aria-live="polite">
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#a7d48a]" data-pp-tag>Available now</p>
+              <p class="font-display text-2xl font-bold text-[#fff]" data-pp-name>SoiLenz 2.0</p>
+            </div>
+            <div class="flex shrink-0 gap-1.5">
+              <button type="button" class="h-2 rounded-full transition-all w-6 bg-[#fff]" data-pp-dot="0" aria-label="Show SoiLenz 2.0" aria-current="true"></button>
+              <button type="button" class="h-2 rounded-full transition-all w-2 bg-[#fff]/50" data-pp-dot="1" aria-label="Show pH / EC Bottle"></button>
+              <button type="button" class="h-2 rounded-full transition-all w-2 bg-[#fff]/50" data-pp-dot="2" aria-label="Show Universal Extractant – Acidic Soils"></button>
+              <button type="button" class="h-2 rounded-full transition-all w-2 bg-[#fff]/50" data-pp-dot="3" aria-label="Show Universal Extractant – Alkaline Soils"></button>
+              <button type="button" class="h-2 rounded-full transition-all w-2 bg-[#fff]/50" data-pp-dot="4" aria-label="Show Soil Sparsh"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

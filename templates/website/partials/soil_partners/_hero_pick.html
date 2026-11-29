@@ -1,0 +1,17 @@
+{% comment %} One product in the hero list (design: PartnersHero button). on = currently in front.
+   with n (0-2) name tag color icon d (entry delay) on {% endcomment %}
+<button type="button" data-sp-pick="{{ n }}" data-color="{{ color }}" aria-pressed="{% if on %}true{% else %}false{% endif %}"
+        class="sp-in-left relative flex items-center gap-3 overflow-hidden rounded-2xl border bg-white px-4 py-3 text-left shadow-sm transition-colors"
+        style="--d:{{ d }};border-color:{% if on %}{{ color }}{% else %}rgba(6,78,59,0.1){% endif %}">
+  <span data-sp-glow class="absolute inset-0 opacity-[0.08]" style="background:{{ color }}"{% if not on %} hidden{% endif %}></span>
+  <span class="relative flex h-9 w-9 items-center justify-center rounded-xl text-white" style="background:{{ color }}">
+    {% include "website/partials/legal/_icon.html" with i=icon c="h-4.5 w-4.5" w="1.7" %}
+  </span>
+  <span class="relative">
+    <span class="block text-sm font-bold text-emerald-950">{{ name }}</span>
+    <span class="block font-mono text-[10px] uppercase tracking-wider text-zinc-500">{{ tag }}</span>
+  </span>
+  <span data-sp-bar class="relative ml-auto h-1.5 w-16 overflow-hidden rounded-full bg-emerald-100"{% if not on %} hidden{% endif %}>
+    <span class="sp-bar-fill absolute inset-y-0 left-0 rounded-full" style="background:{{ color }}"></span>
+  </span>
+</button>

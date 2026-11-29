@@ -1,0 +1,13 @@
+/*
+ * /skill-development/ page (templates/website/skill_development.html). The design's classes are all in
+ * site.css; this file only offsets the content below the fixed site header.
+ * The enquiry dialog's animation lives in school-lab.css' rules, repeated here.
+ */
+.ak-sub-main { padding-top: 68px; }
+@media (min-width: 48rem) { .ak-sub-main { padding-top: 5rem; } }
+
+.ak-enq .ak-dialog { transform: translateY(30px) scale(0.97); }
+.ak-enq.is-open .ak-dialog { transform: none; }
+.ak-enq-tick { animation: enq-tick 0.5s cubic-bezier(0.34, 1.7, 0.64, 1) both; }
+@keyframes enq-tick { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .ak-enq-tick { animation: none; } }

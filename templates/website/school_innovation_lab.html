@@ -1,0 +1,42 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% comment %} School Innovation Lab — summer innovation programme  (url: /school-innovation-lab/)
+   Ported from the Arkashine-website design (app/school-innovation-lab/page.tsx). Every section fills one
+   screen and snaps into place. Sections: website/partials/school_lab/; behaviour:
+   static/website/js/school_lab/ (school-lab.js, booklet.js, enquiry.js); styles: css/school-lab.css {% endcomment %}
+
+{% block title %}School Innovation Lab | Summer Innovation Program — ArkaShine{% endblock %}
+{% block description %}A 4-week summer STEM program where students learn soil science, test soil with SoiLenz 2.0 and advise local farmers.{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'website/css/home-contact.css' %}">
+  <link rel="stylesheet" href="{% static 'website/css/school-lab.css' %}">
+{% endblock %}
+
+{% block body %}
+  {# zero-height #top: site.js keeps the header in its solid (light) state from the first pixel on this light page #}
+  <div id="top" aria-hidden="true"></div>
+  {% include "website/partials/_header.html" %}
+  <div class="ak-subpage min-h-screen bg-[#F1F8EF] text-[#13201B] selection:bg-[#1E7A33] selection:text-[#fff]">
+    <main id="main-content" class="ak-sub-main">
+      {% include "website/partials/school_lab/_hero.html" %}
+      {% include "website/partials/school_lab/_dashboard.html" %}
+      {% include "website/partials/school_lab/_booklet.html" %}
+      {% include "website/partials/school_lab/_certificate.html" %}
+      {% include "website/partials/school_lab/_partner.html" %}
+    </main>
+    {# the closing block is one snap area, so it can be scrolled freely #}
+    <div class="snap-start">
+      {% include "website/partials/school_lab/_contact_strip.html" %}
+      {% include "website/partials/home/_contact_footer.html" %}
+    </div>
+  </div>
+  {% include "website/partials/school_lab/_enquiry_modal.html" %}
+{% endblock %}
+
+{% block scripts %}
+  <script defer src="{% static 'website/js/home/contact.js' %}"></script>
+  <script defer src="{% static 'website/js/school_lab/enquiry.js' %}"></script>
+  <script defer src="{% static 'website/js/school_lab/booklet.js' %}"></script>
+  <script defer src="{% static 'website/js/school_lab/school-lab.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% comment %} One product story (design: components/partners/ProductStory.tsx): text + three numbered points
+   on one side; two phones that swing in from the side in 3D (step 1 -> step 2), a result chip that
+   pops out and counts up, and a gentle scroll parallax on the phones.
+   with idx name tag line icon color soft flip(True/False)
+        s1src s1label s2src s2label  p1 p2 p3  rvalue rdec rprefix rsuffix rlabel rtext (final value as shown, for no-JS)
+   Behaviour: static/website/js/soil_partners/stories.js ([data-sp-story], [data-sp-par], [data-sp-count]). {% endcomment %}
+<div data-sp-story class="sp-story relative grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16" style="--from:{% if flip %}-1{% else %}1{% endif %}">
+  {# text #}
+  <div data-sp-text class="sp-text lg:col-span-5{% if flip %} lg:order-2{% endif %}">
+    <div class="flex items-center gap-3">
+      <span class="font-display text-6xl font-bold leading-none" style="color:{{ color }};opacity:0.18">{{ idx }}</span>
+      <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.16em]" style="background:{{ soft }};color:{{ color }}">
+        {% include "website/partials/legal/_icon.html" with i=icon c="h-3.5 w-3.5" %} {{ tag }}
+      </span>
+    </div>
+    <h2 class="display mt-3 text-4xl font-bold tracking-tight text-emerald-950 sm:text-5xl">{{ name }}</h2>
+    <p class="mt-3 text-lg font-medium leading-relaxed" style="color:{{ color }}">{{ line }}</p>
+    <ul class="mt-6 space-y-2.5">
+      <li class="sp-point flex items-center gap-3 rounded-2xl border border-emerald-900/10 bg-white px-4 py-3 text-sm font-medium text-emerald-950 shadow-sm" style="--d:.2s">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold text-white" style="background:{{ color }}">1</span>{{ p1 }}
+      </li>
+      <li class="sp-point flex items-center gap-3 rounded-2xl border border-emerald-900/10 bg-white px-4 py-3 text-sm font-medium text-emerald-950 shadow-sm" style="--d:.3s">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold text-white" style="background:{{ color }}">2</span>{{ p2 }}
+      </li>
+      <li class="sp-point flex items-center gap-3 rounded-2xl border border-emerald-900/10 bg-white px-4 py-3 text-sm font-medium text-emerald-950 shadow-sm" style="--d:.4s">
+        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold text-white" style="background:{{ color }}">3</span>{{ p3 }}
+      </li>
+    </ul>
+    <a href="#partner-inquiry" data-scroll-to="partner-inquiry" class="group mt-6 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest" style="color:{{ color }}">
+      Offer {{ name }} {% include "website/partials/legal/_icon.html" with i="arrow-right" c="h-4 w-4 transition-transform group-hover:translate-x-1" %}
+    </a>
+  </div>
+
+  {# phones #}
+  <div class="relative flex h-[520px] items-center justify-center lg:col-span-7{% if flip %} lg:order-1{% endif %}" style="perspective:1400px">
+    <div class="pointer-events-none absolute h-[420px] w-[420px] rounded-full blur-3xl" style="background:{{ soft }}"></div>
+    <div class="sp-spin pointer-events-none absolute h-[380px] w-[380px] rounded-full border-2 border-dashed" style="border-color:{{ color }}33"></div>
+
+    <div data-sp-par="a" class="sp-par absolute w-[200px] sm:w-[220px]" style="z-index:0">
+      <div class="sp-phone" style="--x0:calc(-105px + 220px * var(--from));--x1:-105px;--ry0:calc(70deg * var(--from));--ry1:14deg;--rz1:-5deg;--delay:0s">
+        <div class="rounded-[30px] bg-gradient-to-b from-neutral-700 via-neutral-900 to-black p-2 shadow-[0_40px_60px_-25px_rgba(6,78,59,0.55)]">
+          <div class="relative aspect-[9/20] overflow-hidden rounded-[23px] bg-black">
+            <img src="{{ s1src }}" alt="{{ name }}: {{ s1label }}" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" decoding="async">
+            <span class="sp-scan2 pointer-events-none absolute inset-x-0 h-12" style="background:linear-gradient(180deg, transparent, {{ color }}66, transparent)"></span>
+          </div>
+        </div>
+        <div class="mt-3 text-center">
+          <span class="rounded-full bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-950 shadow-sm">Step 1 · {{ s1label }}</span>
+        </div>
+      </div>
+    </div>
+    <div data-sp-par="b" class="sp-par absolute w-[200px] sm:w-[220px]" style="z-index:1">
+      <div class="sp-phone" style="--x0:calc(105px + 220px * var(--from));--x1:105px;--ry0:calc(70deg * var(--from));--ry1:-10deg;--rz1:4deg;--delay:.18s">
+        <div class="rounded-[30px] bg-gradient-to-b from-neutral-700 via-neutral-900 to-black p-2 shadow-[0_40px_60px_-25px_rgba(6,78,59,0.55)]">
+          <div class="relative aspect-[9/20] overflow-hidden rounded-[23px] bg-black">
+            <img src="{{ s2src }}" alt="{{ name }}: {{ s2label }}" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="mt-3 text-center">
+          <span class="rounded-full bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-950 shadow-sm">Step 2 · {{ s2label }}</span>
+        </div>
+      </div>
+    </div>
+
+    {# result chip #}
+    <div class="sp-chip absolute z-10 rounded-2xl border border-white bg-white/95 px-5 py-3.5 shadow-[0_25px_50px_-20px_rgba(6,78,59,0.5)] backdrop-blur {% if flip %}left-2 top-8{% else %}right-2 top-8{% endif %}">
+      <div class="font-mono text-3xl font-bold" style="color:{{ color }}">
+        <span data-sp-count="{{ rvalue }}" data-decimals="{{ rdec|default:'0' }}" data-prefix="{{ rprefix }}" data-suffix="{{ rsuffix }}">{{ rtext }}</span>
+      </div>
+      <div class="font-mono text-[10px] uppercase tracking-wider text-zinc-500">{{ rlabel }}</div>
+    </div>
+  </div>
+</div>

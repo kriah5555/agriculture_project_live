@@ -1,0 +1,263 @@
+{% load static %}
+{% comment %} The 19 natural methods as a winding field path (design: growers/MethodsJourney).
+   The path draws itself while scrolling; each step pops in; clicking a step selects it in the
+   protocol viewer below. Behaviour: static/website/js/growers/growers.js {% endcomment %}
+<section class="relative overflow-hidden bg-[#DCEBD3] py-20 sm:py-28" data-journey>
+  <div class="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(rgba(79,125,46,0.22)_1px,transparent_1px)] [background-size:24px_24px]"></div>
+  <div class="container-site relative max-w-6xl">
+    <div class="mx-auto max-w-2xl text-center">
+      <span class="rv inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-white px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-emerald-900 shadow-sm"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout h-3.5 w-3.5 text-emerald-600" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg> The 19-step natural path</span>
+      <h2 class="display mt-4 text-4xl font-bold tracking-tight text-emerald-950 [text-wrap:balance] sm:text-5xl">
+        From seed to harvest, <span class="text-emerald-700">naturally.</span>
+      </h2>
+      <div class="mt-5 flex flex-wrap justify-center gap-2">
+<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-semibold" style="background:#d6eac8;color:#4f7d2e"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout h-3.5 w-3.5" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"></path><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"></path><path d="M5 21h14"></path></svg> Soil nutrition · 7</span>
+<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-semibold" style="background:#fff3dc;color:#a8650f"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bug h-3.5 w-3.5" aria-hidden="true"><path d="M12 20v-9"></path><path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z"></path><path d="M14.12 3.88 16 2"></path><path d="M21 21a4 4 0 0 0-3.81-4"></path><path d="M21 5a4 4 0 0 1-3.55 3.97"></path><path d="M22 13h-4"></path><path d="M3 21a4 4 0 0 1 3.81-4"></path><path d="M3 5a4 4 0 0 0 3.55 3.97"></path><path d="M6 13H2"></path><path d="m8 2 1.88 1.88"></path><path d="M9 7.13V6a3 3 0 1 1 6 0v1.13"></path></svg> Natural pest defence · 4</span>
+<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-semibold" style="background:#e2f2f2;color:#2f7f86"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-microscope h-3.5 w-3.5" aria-hidden="true"><path d="M6 18h8"></path><path d="M3 22h18"></path><path d="M14 22a7 7 0 1 0 0-14h-1"></path><path d="M9 14h2"></path><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path></svg> Bio-inputs · 8</span>
+      </div>
+    </div>
+
+    <div data-journey-stage class="relative mx-auto mt-14 w-full" style="aspect-ratio:1000 / 800">
+      <svg viewBox="0 0 1000 800" class="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+        <path d="M 100 100 L 300 100 L 500 100 L 700 100 L 900 100 C 1026 100, 1026 300, 900 300 L 700 300 L 500 300 L 300 300 L 100 300 C -26 300, -26 500, 100 500 L 300 500 L 500 500 L 700 500 L 900 500 C 1026 500, 1026 700, 900 700 L 700 700 L 500 700 L 300 700" fill="none" stroke="rgba(79,125,46,0.15)" stroke-width="14" stroke-linecap="round"></path>
+        <path d="M 100 100 L 300 100 L 500 100 L 700 100 L 900 100 C 1026 100, 1026 300, 900 300 L 700 300 L 500 300 L 300 300 L 100 300 C -26 300, -26 500, 100 500 L 300 500 L 500 500 L 700 500 L 900 500 C 1026 500, 1026 700, 900 700 L 700 700 L 500 700 L 300 700" fill="none" stroke="rgba(79,125,46,0.25)" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"></path>
+        <path data-journey-path d="M 100 100 L 300 100 L 500 100 L 700 100 L 900 100 C 1026 100, 1026 300, 900 300 L 700 300 L 500 300 L 300 300 L 100 300 C -26 300, -26 500, 100 500 L 300 500 L 500 500 L 700 500 L 900 500 C 1026 500, 1026 700, 900 700 L 700 700 L 500 700 L 300 700" fill="none" stroke="url(#mj-grad)" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"></path>
+        <defs>
+          <linearGradient id="mj-grad" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#8cbf5f"></stop>
+            <stop offset="0.5" stop-color="#4f7d2e"></stop>
+            <stop offset="1" stop-color="#2f7f86"></stop>
+          </linearGradient>
+        </defs>
+      </svg>
+      <button type="button" data-journey-step="1" aria-label="Step 1: Beejamrutham"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:10%;top:12.5%;--mj-delay:0s;--mj-color:#4f7d2e">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#4f7d2e"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#4f7d2e"><img src="{% static 'website/images/organic-methods/01_Beejamrutham.jpg' %}" alt="Beejamrutham" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#01</span>Beejamrutham</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Natural Seed Treatment</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="2" aria-label="Step 2: Jeevamrutham" aria-current="true"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none is-selected"
+        style="left:30%;top:12.5%;--mj-delay:0.08s;--mj-color:#4f7d2e">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#4f7d2e"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#4f7d2e"><img src="{% static 'website/images/organic-methods/02_Jeevamrutham.jpg' %}" alt="Jeevamrutham" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center bottom-full mb-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#02</span>Jeevamrutham</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Soil Microbe Booster</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="3" aria-label="Step 3: Ghanajeevamrutham"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:50%;top:12.5%;--mj-delay:0.16s;--mj-color:#4f7d2e">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#4f7d2e"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#4f7d2e"><img src="{% static 'website/images/organic-methods/03_Ghanajeevamrutham.jpg' %}" alt="Ghanajeevamrutham" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#03</span>Ghanajeevamrutham</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Solid Microbe Base</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="4" aria-label="Step 4: Panchagavya"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:70%;top:12.5%;--mj-delay:0.24s;--mj-color:#4f7d2e">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#4f7d2e"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#4f7d2e"><img src="{% static 'website/images/organic-methods/04_Panchagavya.jpg' %}" alt="Panchagavya" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center bottom-full mb-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#04</span>Panchagavya</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Organic Growth Promoter</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="5" aria-label="Step 5: Compost / Farmyard Manure (FYM)"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:90%;top:12.5%;--mj-delay:0.32s;--mj-color:#4f7d2e">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#4f7d2e"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#4f7d2e"><img src="{% static 'website/images/organic-methods/05_Compost_Farmyard_Manure_FYM.jpg' %}" alt="Compost / Farmyard Manure (FYM)" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#05</span>Compost / Farmyard Manure</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Soil Humus &amp; Aeration</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="6" aria-label="Step 6: Vermicompost"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:90%;top:37.5%;--mj-delay:0s;--mj-color:#4f7d2e">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#4f7d2e"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#4f7d2e"><img src="{% static 'website/images/organic-methods/06_Vermicompost.jpg' %}" alt="Vermicompost" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#06</span>Vermicompost</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Earthworm Bio-Castings</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="7" aria-label="Step 7: Green Manuring"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:70%;top:37.5%;--mj-delay:0.08s;--mj-color:#4f7d2e">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#4f7d2e"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#4f7d2e"><img src="{% static 'website/images/organic-methods/07_Green_Manure.jpg' %}" alt="Green Manuring" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center bottom-full mb-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#07</span>Green Manuring</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">In-Situ Biomass &amp; Nitrogen</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="8" aria-label="Step 8: Neemastra"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:50%;top:37.5%;--mj-delay:0.16s;--mj-color:#a8650f">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#a8650f"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#a8650f"><img src="{% static 'website/images/organic-methods/08_Neemastra.jpg' %}" alt="Neemastra" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#08</span>Neemastra</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Natural Pest Repellent</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="9" aria-label="Step 9: Agniastra"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:30%;top:37.5%;--mj-delay:0.24s;--mj-color:#a8650f">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#a8650f"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#a8650f"><img src="{% static 'website/images/organic-methods/09_Agniastra.jpg' %}" alt="Agniastra" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center bottom-full mb-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#09</span>Agniastra</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Potent Borer &amp; Caterpillar Spray</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="10" aria-label="Step 10: Brahmastra"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:10%;top:37.5%;--mj-delay:0.32s;--mj-color:#a8650f">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#a8650f"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#a8650f"><img src="{% static 'website/images/organic-methods/10_Brahmastra.jpg' %}" alt="Brahmastra" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#10</span>Brahmastra</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Broad-Spectrum Botanical</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="11" aria-label="Step 11: Dashaparni Ark"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:10%;top:62.5%;--mj-delay:0s;--mj-color:#a8650f">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#a8650f"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#a8650f"><img src="{% static 'website/images/organic-methods/11_Dashaparni_Ark.jpg' %}" alt="Dashaparni Ark" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#11</span>Dashaparni Ark</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">10-Leaf Botanical Armor</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="12" aria-label="Step 12: Rhizobium"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:30%;top:62.5%;--mj-delay:0.08s;--mj-color:#2f7f86">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#2f7f86"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#2f7f86"><img src="{% static 'website/images/organic-methods/12_Rhizobium.jpg' %}" alt="Rhizobium" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center bottom-full mb-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#12</span>Rhizobium</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Symbiotic Nitrogen Fixer</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="13" aria-label="Step 13: Azotobacter / Azospirillum"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:50%;top:62.5%;--mj-delay:0.16s;--mj-color:#2f7f86">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#2f7f86"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#2f7f86"><img src="{% static 'website/images/organic-methods/13_Azotobacter_Azospirillum.jpg' %}" alt="Azotobacter / Azospirillum" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#13</span>Azotobacter / Azospirillum</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Free-Living Nitrogen Fixer</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="14" aria-label="Step 14: PSB (Phosphate Solubilizing Bacteria)"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:70%;top:62.5%;--mj-delay:0.24s;--mj-color:#2f7f86">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#2f7f86"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#2f7f86"><img src="{% static 'website/images/organic-methods/14_PSB_Phosphate_Solubilizing_Bacteria.jpg' %}" alt="PSB (Phosphate Solubilizing Bacteria)" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center bottom-full mb-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#14</span>PSB</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Phosphorus Mobilizer</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="15" aria-label="Step 15: Trichoderma viride / harzianum"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:90%;top:62.5%;--mj-delay:0.32s;--mj-color:#2f7f86">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#2f7f86"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#2f7f86"><img src="{% static 'website/images/organic-methods/15_Trichoderma.jpg' %}" alt="Trichoderma viride / harzianum" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#15</span>Trichoderma viride / harzianum</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Beneficial Bio-Fungicide</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="16" aria-label="Step 16: Pseudomonas fluorescens"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:90%;top:87.5%;--mj-delay:0s;--mj-color:#2f7f86">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#2f7f86"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#2f7f86"><img src="{% static 'website/images/organic-methods/16_Pseudomonas_fluorescens.jpg' %}" alt="Pseudomonas fluorescens" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#16</span>Pseudomonas fluorescens</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Bio-Bacterium &amp; Plant Shield</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="17" aria-label="Step 17: Beauveria bassiana"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:70%;top:87.5%;--mj-delay:0.08s;--mj-color:#2f7f86">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#2f7f86"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#2f7f86"><img src="{% static 'website/images/organic-methods/17_Beauveria_bassiana.jpg' %}" alt="Beauveria bassiana" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center bottom-full mb-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#17</span>Beauveria bassiana</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Entomopathogenic Fungus</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="18" aria-label="Step 18: Bacillus thuringiensis (Bt)"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:50%;top:87.5%;--mj-delay:0.16s;--mj-color:#2f7f86">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#2f7f86"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#2f7f86"><img src="{% static 'website/images/organic-methods/18_Bacillus_thuringiensis_Bt.jpg' %}" alt="Bacillus thuringiensis (Bt)" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center top-full mt-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#18</span>Bacillus thuringiensis</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Larvicidal Bio-Protein</span>
+          </span>
+        </span>
+      </button>
+      <button type="button" data-journey-step="19" aria-label="Step 19: NPV (Nuclear Polyhedrosis Virus)"
+        class="mj-step group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center focus-visible:outline-none"
+        style="left:30%;top:87.5%;--mj-delay:0.24s;--mj-color:#2f7f86">
+        <span class="mj-pop relative flex flex-col items-center">
+          <span class="mj-halo absolute inset-0 -m-3 animate-ping rounded-full opacity-40" style="background-color:#2f7f86"></span>
+          <span class="mj-disc relative block h-[clamp(76px,10vw,110px)] w-[clamp(76px,10vw,110px)] overflow-hidden rounded-full border-4 bg-white transition-all" style="border-color:#2f7f86"><img src="{% static 'website/images/organic-methods/19_NPV_HaNPV_SlNPV.jpg' %}" alt="NPV (Nuclear Polyhedrosis Virus)" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-115"></span>
+          <span class="absolute left-1/2 w-[clamp(100px,15vw,160px)] -translate-x-1/2 text-center bottom-full mb-2">
+            <span class="mj-name block text-[clamp(10px,1.2vw,13px)] font-bold leading-tight text-emerald-950"><span class="font-mono text-emerald-800 mr-1 font-bold">#19</span>NPV</span>
+            <span class="mt-0.5 hidden font-mono text-[10px] text-zinc-500 sm:block">Selective Viral Biocontrol</span>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>

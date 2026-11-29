@@ -1,0 +1,21 @@
+{% comment %} Hero over live satellite imagery (design: SatTiles lat 13.139 lon 77.487 zoom 15 span 7).
+   The tile mosaic is drawn by static/website/js/satellite/sat-tiles.js. {% endcomment %}
+<section class="home-keep relative overflow-hidden">
+  <div data-sat-tiles data-lat="13.139" data-lon="77.487" data-zoom="15" data-span="7" class="absolute inset-0 overflow-hidden bg-[#2b3a26]"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-[#0e2a21]/45 via-[#0e2a21]/35 to-[#0e2a21]/70"></div>
+  {# orbiting satellite #}
+  <div aria-hidden="true" class="sat-orbit pointer-events-none absolute right-[8%] top-10 h-56 w-56 rounded-full border border-dashed border-white/20">
+    <span class="absolute -top-4 left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-[#1E7A33] text-[#fff] shadow-[0_0_20px_rgba(140,191,95,0.8)]">
+      {% include "website/partials/satellite/_icon.html" with name="satellite" cls="h-4 w-4" %}
+    </span>
+  </div>
+  <div class="container-site relative max-w-6xl py-20 sm:py-28">
+    <p class="sat-in sat-in-up eyebrow text-botanical">GeoLenz · satellite field intelligence</p>
+    <h1 class="sat-in sat-in-up24 display mt-5 max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)] text-ivory" style="--sat-delay:.1s">
+      Read every field <span class="text-botanical">from space.</span>
+    </h1>
+    <p class="sat-in mt-5 max-w-[46ch] text-base text-ivory/75 sm:text-lg" style="--sat-delay:.25s">
+      SoiLenz ticket values become nutrient maps of the whole field. TerraMap adds the land's history.
+    </p>
+  </div>
+</section>

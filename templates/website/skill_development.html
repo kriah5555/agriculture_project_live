@@ -1,0 +1,35 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% comment %} Skill Development for young professionals — CSR initiatives  (url: /skill-development/)
+   Ported from the Arkashine-website design (app/skill-development/page.tsx). Sections are partials in
+   website/partials/skill_development/; the "Partner" buttons open the enquiry dialog shared with the
+   School Innovation Lab page (partials/school_lab/_enquiry_modal.html + js/school_lab/enquiry.js). {% endcomment %}
+
+{% block title %}Skill Development for Young Professionals | CSR Initiatives — ArkaShine{% endblock %}
+{% block description %}ArkaShine CSR programmes train young professionals in soil sampling, SoiLenz testing and soil report reading, and help them start soil-testing micro-enterprises in their villages.{% endblock %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'website/css/home-contact.css' %}">
+  <link rel="stylesheet" href="{% static 'website/css/skill-development.css' %}">
+{% endblock %}
+
+{% block body %}
+  {# zero-height #top: site.js keeps the header in its solid (light) state from the first pixel on this light page #}
+  <div id="top" aria-hidden="true"></div>
+  {% include "website/partials/_header.html" %}
+  <div class="ak-subpage min-h-screen bg-[#F1F8EF] text-[#13201B] selection:bg-[#1E7A33] selection:text-[#fff]">
+    <main id="main-content" class="ak-sub-main">
+      {% include "website/partials/skill_development/_hero.html" %}
+      {% include "website/partials/skill_development/_programme.html" %}
+      {% include "website/partials/skill_development/_gallery.html" %}
+    </main>
+    {% include "website/partials/school_lab/_contact_strip.html" %}
+    {% include "website/partials/home/_contact_footer.html" %}
+  </div>
+  {% include "website/partials/school_lab/_enquiry_modal.html" %}
+{% endblock %}
+
+{% block scripts %}
+  <script defer src="{% static 'website/js/home/contact.js' %}"></script>
+  <script defer src="{% static 'website/js/school_lab/enquiry.js' %}"></script>
+{% endblock %}

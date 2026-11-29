@@ -1,0 +1,91 @@
+{% comment %} Soil Partner enquiry dialog (design: components/site/EnquiryButton.tsx, audience="soil-partner").
+   Opened by [data-open="sp-enquiry"]; [data-sp-kind] = "partner" (full form) or "message" (name,
+   email, phone, message). Posts JSON to {% url 'website-enquiry' %} with the CSRF token (Arka.sendEnquiry)
+   -> UserRequest(type=soil_partner_interest), shown in the admin Notifications page.
+   Behaviour: static/website/js/soil_partners/enquiry.js {% endcomment %}
+<div id="sp-enquiry" data-modal="sp-enquiry" hidden class="ak-modal fixed inset-0 z-[200] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="sp-enquiry-title">
+  <div data-close class="ak-backdrop absolute inset-0 bg-[#0e2a21]/60 backdrop-blur-sm"></div>
+  <div class="ak-dialog sp-dialog relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-6 text-[#13201b] shadow-2xl sm:p-8">
+    <button type="button" data-close class="absolute right-4 top-4 rounded-full p-2 text-[#5b6575] hover:bg-emerald-50" aria-label="Close">
+      {% include "website/partials/legal/_icon.html" with i="x" c="h-5 w-5" %}
+    </button>
+
+    {# success #}
+    <div data-sp-done hidden class="py-10 text-center">
+      <span class="sp-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 text-white">{% include "website/partials/legal/_icon.html" with i="check" c="h-8 w-8" %}</span>
+      <h3 class="mt-5 font-display text-2xl font-bold text-[#0e2a21]">Thank you, <span data-sp-first>there</span>!</h3>
+      <p class="mt-2 text-sm text-[#5b6575]">Your details have reached the ArkaShine team. We&rsquo;ll be in touch shortly.</p>
+      <button type="button" data-close class="mt-6 rounded-full bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">Close</button>
+    </div>
+
+    <form data-sp-form action="{% url 'website-enquiry' %}" method="post" novalidate class="space-y-4">
+      {% csrf_token %}
+      <div>
+        <h3 id="sp-enquiry-title" data-sp-title class="font-display text-2xl font-bold text-[#0e2a21]">Partner with ArkaShine</h3>
+        <p data-sp-sub class="mt-1 text-sm text-[#5b6575]">Tell us about yourself and your region. We'll send the partner pack within two working days.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <label class="block">
+          <span class="mb-1 block text-xs font-semibold text-[#3f5a4f]">Full name *</span>
+          <input class="sp-input" name="name" maxlength="120" placeholder="Your name" autocomplete="name">
+        </label>
+        <label class="block" data-sp-full>
+          <span class="mb-1 block text-xs font-semibold text-[#3f5a4f]">Your role</span>
+          <select class="sp-input" name="role">
+            <option value="">Select</option>
+            <option>Soil entrepreneur</option>
+            <option>FPO representative</option>
+            <option>Distributor / dealer</option>
+            <option>Agri-input company</option>
+            <option>CSR / NGO lead</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="mb-1 block text-xs font-semibold text-[#3f5a4f]">Email *</span>
+          <input class="sp-input" type="email" name="email" maxlength="160" placeholder="you@example.com" autocomplete="email">
+        </label>
+        <label class="block">
+          <span class="mb-1 block text-xs font-semibold text-[#3f5a4f]">Phone / WhatsApp *</span>
+          <input class="sp-input" type="tel" name="phone" maxlength="20" placeholder="+91" autocomplete="tel">
+        </label>
+        <label class="block" data-sp-full>
+          <span class="mb-1 block text-xs font-semibold text-[#3f5a4f]">Organisation (if any)</span>
+          <input class="sp-input" name="organisation" maxlength="160" placeholder="FPO, firm or business name">
+        </label>
+        <label class="block" data-sp-full>
+          <span class="mb-1 block text-xs font-semibold text-[#3f5a4f]">Organisation type</span>
+          <select class="sp-input" name="orgType">
+            <option value="">Select</option>
+            <option>Individual / entrepreneur</option>
+            <option>FPO</option>
+            <option>Dealer / distributor</option>
+            <option>Agri-input company</option>
+            <option>NGO / CSR</option>
+            <option>Government / KVK</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label class="block" data-sp-full>
+          <span class="mb-1 block text-xs font-semibold text-[#3f5a4f]">City / district</span>
+          <input class="sp-input" name="city" maxlength="120" placeholder="e.g. Mysuru, Karnataka">
+        </label>
+      </div>
+
+      <label class="block">
+        <span data-sp-msg-label class="mb-1 block text-xs font-semibold text-[#3f5a4f]">Anything else we should know?</span>
+        <textarea class="sp-input min-h-[96px]" name="message" maxlength="2000" placeholder="Write here…"></textarea>
+      </label>
+
+      <p data-sp-error hidden role="alert" class="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"></p>
+
+      <button type="submit" data-sp-submit class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 py-3 text-sm font-bold text-white transition hover:bg-emerald-700 disabled:opacity-60">
+        <span data-sp-icon-send class="inline-flex">{% include "website/partials/legal/_icon.html" with i="send" c="h-4 w-4" %}</span>
+        <span data-sp-icon-busy hidden class="inline-flex">{% include "website/partials/legal/_icon.html" with i="loader-circle" c="h-4 w-4 animate-spin" %}</span>
+        <span data-sp-cta>Send partnership request</span>
+      </button>
+      <p class="text-center text-xs text-[#5b6575]">We only use these details to reply to you. See our <a href="{% url 'privacy-policy' %}" class="underline hover:text-emerald-700">privacy policy</a>.</p>
+    </form>
+  </div>
+</div>

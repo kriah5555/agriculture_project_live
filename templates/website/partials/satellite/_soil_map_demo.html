@@ -1,0 +1,122 @@
+{% comment %} TerraMap soil map demo (design: SoilMapDemo) — the app flow animated on real satellite imagery:
+   search → reference pin → plot box (50 m / 100 m) → Analyse (satellite scan) → Soil Analysis.
+   Values are the sample result from the app video. Behaviour: static/website/js/satellite/soil-map-demo.js. {% endcomment %}
+<div data-soil class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+  {# map #}
+  <div class="relative aspect-[4/3] overflow-hidden rounded-[28px] border border-white/15 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.8)] lg:col-span-7">
+    <div data-soil-tiles data-zoom="16" data-span="5" class="absolute inset-0 overflow-hidden bg-[#2b3a26]"></div>
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b2520]/50 via-transparent to-[#0b2520]/60"></div>
+
+    {# top bar: search + tools #}
+    <div class="absolute inset-x-4 top-4 space-y-2.5">
+      <div class="flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0d2b26]/85 px-4 py-2.5 text-sm text-white backdrop-blur-md">
+        {% include "website/partials/satellite/_icon.html" with name="search" cls="h-4 w-4 text-botanical" %}
+        <span class="min-w-0 flex-1 truncate"><span data-soil-search>Bengaluru, Karnataka</span><span data-soil-caret class="ml-0.5 inline-block h-4 w-px animate-pulse bg-white align-middle"></span></span>
+        <button type="button" data-soil-locate title="Centre the map on where you are"
+          class="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white hover:bg-white/20">
+          <span data-soil-locate-icon class="inline-flex">{% include "website/partials/satellite/_icon.html" with name="locate-fixed" cls="h-3.5 w-3.5 text-botanical" %}</span>
+          <span data-soil-locate-label>Use my location</span>
+        </button>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <span class="soil-chip inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] backdrop-blur-md">
+          {% include "website/partials/satellite/_icon.html" with name="pencil" cls="h-3.5 w-3.5 text-botanical" %} Draw
+        </span>
+        <span data-soil-chip="2" class="soil-chip inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] backdrop-blur-md">
+          {% include "website/partials/satellite/_icon.html" with name="square" cls="h-3.5 w-3.5 text-botanical" %} 4-Pts / Box
+        </span>
+        <span data-soil-chip="1" class="soil-chip inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] backdrop-blur-md">
+          {% include "website/partials/satellite/_icon.html" with name="map-pin" cls="h-3.5 w-3.5 text-botanical" %} Ref Pin
+        </span>
+      </div>
+      <div data-soil-anchor hidden class="soil-drop inline-flex items-center gap-3 rounded-2xl border border-botanical/50 bg-[#0d2b26]/85 px-3 py-2 backdrop-blur-md">
+        <span class="font-mono text-[10px] uppercase tracking-wider text-botanical">Reference anchor</span>
+        <span data-soil-coord class="font-mono text-xs text-white">13.13900, 77.48700</span>
+        <button type="button" data-soil-box="50" aria-pressed="true" class="soil-boxbtn is-on rounded-full border px-2.5 py-0.5 font-mono text-[10px]">50m Box</button>
+        <button type="button" data-soil-box="100" aria-pressed="false" class="soil-boxbtn rounded-full border px-2.5 py-0.5 font-mono text-[10px]">100m Box</button>
+      </div>
+    </div>
+
+    {# pin + plot box #}
+    <div class="absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2">
+      <div data-soil-plot-wrap class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div data-soil-plot hidden class="soil-plot rounded-md border-2 border-botanical bg-botanical/20 shadow-[0_0_30px_rgba(140,191,95,0.6)]">
+          <span class="soil-corner absolute flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-[#1E7A33] font-mono text-[7px] font-bold text-[#fff]" style="left:-8px;top:-8px;--d:.25s">1</span>
+          <span class="soil-corner absolute flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-[#1E7A33] font-mono text-[7px] font-bold text-[#fff]" style="left:calc(100% - 8px);top:-8px;--d:.37s">2</span>
+          <span class="soil-corner absolute flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-[#1E7A33] font-mono text-[7px] font-bold text-[#fff]" style="left:-8px;top:calc(100% - 8px);--d:.49s">3</span>
+          <span class="soil-corner absolute flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-[#1E7A33] font-mono text-[7px] font-bold text-[#fff]" style="left:calc(100% - 8px);top:calc(100% - 8px);--d:.61s">4</span>
+        </div>
+      </div>
+      <div data-soil-pin hidden class="soil-pin relative z-10 flex flex-col items-center">
+        <span class="mb-1 rounded-md bg-[#1E7A33] px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-[#fff]">Reference</span>
+        <span class="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#0ea5b7]/80">
+          {% include "website/partials/satellite/_icon.html" with name="crosshair" cls="h-4 w-4 text-white" %}
+          <span class="soil-ping absolute inset-0 rounded-full border-2 border-white"></span>
+        </span>
+      </div>
+    </div>
+
+    {# satellite scan #}
+    <div data-soil-scan hidden class="soil-fade absolute inset-0">
+      <div class="soil-scanline absolute inset-x-0 h-24 bg-gradient-to-b from-transparent via-[#5eead4]/45 to-transparent"></div>
+      <div data-soil-grid class="soil-grid absolute inset-0 opacity-40"></div>
+      <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/15 bg-[#0d2b26]/90 px-6 py-4 text-center backdrop-blur-md">
+        {% include "website/partials/satellite/_icon.html" with name="satellite" cls="mx-auto h-6 w-6 animate-pulse text-botanical" %}
+        <div class="mt-2 font-semibold text-white">Analysing soil</div>
+        <div class="text-xs text-white/60">Processing satellite &amp; ground data…</div>
+      </div>
+    </div>
+
+    {# plot corner points #}
+    <ol data-soil-corners hidden class="soil-slide soil-sm-only absolute bottom-[4.25rem] right-4 space-y-0.5 rounded-xl border border-white/15 bg-[#0d2b26]/85 px-3 py-2 font-mono text-[10px] text-white backdrop-blur-md"></ol>
+    <p data-soil-status hidden class="absolute bottom-[4.25rem] left-4 max-w-[60%] rounded-lg bg-[#0d2b26]/85 px-2.5 py-1 text-[11px] text-white/85"></p>
+
+    {# bottom actions #}
+    <div class="absolute inset-x-4 bottom-4 grid grid-cols-2 gap-2">
+      <button type="button" data-soil-clear class="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-[#0d2b26]/85 py-2.5 font-mono text-xs text-white backdrop-blur-md">
+        {% include "website/partials/satellite/_icon.html" with name="x" cls="h-4 w-4" %} Clear
+      </button>
+      <button type="button" data-soil-analyse class="soil-analyse inline-flex items-center justify-center gap-1.5 rounded-2xl py-2.5 font-mono text-xs font-bold text-forest-deep transition-transform">
+        {% include "website/partials/satellite/_icon.html" with name="upload" cls="h-4 w-4" %} Analyse
+      </button>
+    </div>
+  </div>
+
+  {# results #}
+  <div class="lg:col-span-5">
+    {# step tracker #}
+    <div class="mb-4 flex items-center gap-1.5">
+      <div class="flex-1"><div class="h-1 overflow-hidden rounded-full bg-white/10"><div data-soil-bar class="soil-bar h-full bg-botanical"></div></div><div data-soil-label class="mt-1 font-mono text-[10px] uppercase tracking-wider text-white/40">Search</div></div>
+      <div class="flex-1"><div class="h-1 overflow-hidden rounded-full bg-white/10"><div data-soil-bar class="soil-bar h-full bg-botanical"></div></div><div data-soil-label class="mt-1 font-mono text-[10px] uppercase tracking-wider text-white/40">Pin</div></div>
+      <div class="flex-1"><div class="h-1 overflow-hidden rounded-full bg-white/10"><div data-soil-bar class="soil-bar h-full bg-botanical"></div></div><div data-soil-label class="mt-1 font-mono text-[10px] uppercase tracking-wider text-white/40">Plot</div></div>
+      <div class="flex-1"><div class="h-1 overflow-hidden rounded-full bg-white/10"><div data-soil-bar class="soil-bar h-full bg-botanical"></div></div><div data-soil-label class="mt-1 font-mono text-[10px] uppercase tracking-wider text-white/40">Scan</div></div>
+      <div class="flex-1"><div class="h-1 overflow-hidden rounded-full bg-white/10"><div data-soil-bar class="soil-bar h-full bg-botanical"></div></div><div data-soil-label class="mt-1 font-mono text-[10px] uppercase tracking-wider text-white/40">Result</div></div>
+    </div>
+
+    <div data-soil-waiting class="soil-fade is-shown rounded-[24px] border border-dashed border-white/20 bg-white/[0.03] p-6">
+      <p class="font-mono text-[11px] uppercase tracking-wider text-botanical">How it works</p>
+      <ol class="mt-3 space-y-2.5 text-sm text-white/80">
+        <li data-soil-how class="soil-how flex gap-3 transition-opacity"><span class="soil-how-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px]">1</span>Search a village, field or landmark</li>
+        <li data-soil-how class="soil-how flex gap-3 transition-opacity"><span class="soil-how-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px]">2</span>Drop a reference pin — like booking a ride</li>
+        <li data-soil-how class="soil-how flex gap-3 transition-opacity"><span class="soil-how-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px]">3</span>Pick a 50 m or 100 m plot, or draw your own</li>
+        <li data-soil-how class="soil-how flex gap-3 transition-opacity"><span class="soil-how-num flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px]">4</span>Tap Analyse: satellite + ground data combine</li>
+      </ol>
+    </div>
+
+    <div data-soil-result hidden class="soil-result rounded-[24px] border border-white/15 bg-[#1b4a40] p-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-xl font-bold text-white">Soil Analysis</h3>
+          <p data-soil-result-place class="font-mono text-[10px] text-white/50">Bengaluru, Karnataka · 13.13900, 77.48700</p>
+        </div>
+        <span class="rounded-full border border-[#f87171]/50 bg-[#f87171]/15 px-3 py-1 font-mono text-[11px] font-bold text-[#fca5a5]">Low fertility</span>
+      </div>
+      <div data-soil-nutrients class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2"></div>
+      <div class="mt-4 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-white/70">
+        {% include "website/partials/satellite/_icon.html" with name="layers" cls="h-3.5 w-3.5 text-botanical" %} Environmental factors
+      </div>
+      <div data-soil-env class="mt-2 grid grid-cols-3 gap-2"></div>
+      <p class="mt-3 font-mono text-[10px] text-white/40">Sample result from the Soil Partner app. For lab-accurate results, confirm with a SoiLenz test.</p>
+    </div>
+  </div>
+</div>

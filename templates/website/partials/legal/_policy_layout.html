@@ -1,0 +1,50 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% comment %} Shared layout for the policy pages (design: components/site/PolicyPage.tsx):
+   slim green header with the policy links, contents list + readable column, contact strip.
+   Used by website/privacy_policy.html, shipping_policy.html, cancellation_refund_policy.html.
+   Blocks: policy_eyebrow, policy_title, policy_updated (optional), policy_toc (optional, the
+   design shows it when a policy has more than 3 sections), policy_intro (optional), policy_sections.
+   Section markup:  <section id=".." class="scroll-mt-24 rounded-2xl border border-emerald-900/10 bg-white/70 p-6"> h2 + .policy-body
+   No page script: the contents list uses plain #anchor links. {% endcomment %}
+
+{% block head %}
+  <link rel="stylesheet" href="{% static 'website/css/legal.css' %}">
+{% endblock %}
+
+{% block body %}
+<div class="ak-legal min-h-screen bg-[#eef6ea] text-[#13201b]">
+  <header class="sticky top-0 z-40 border-b border-emerald-900/10 bg-[#1f5246]">
+    <div class="container-site flex h-16 items-center justify-between">
+      <a href="/" class="group inline-flex items-center gap-2.5 text-ivory" aria-label="Back to ArkaShine Home">
+        {% include "website/partials/legal/_icon.html" with i="arrow-left" c="h-4 w-4 transition-transform group-hover:-translate-x-1" w="1.75" %}
+        <img src="{% static 'website/images/logo/arkashine-logo-bold-white.png' %}" alt="ArkaShine" width="494" height="156" class="h-8 w-auto">
+      </a>
+      <nav class="flex gap-4 font-mono text-xs uppercase tracking-wider text-ivory/85" aria-label="Policies">
+        <a href="{% url 'privacy-policy' %}" class="hover:text-botanical">Privacy</a>
+        <a href="{% url 'website-shipping-policy' %}" class="hover:text-botanical">Shipping</a>
+        <a href="{% url 'website-cancellation-refund-policy' %}" class="hover:text-botanical">Refunds</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container-site grid max-w-6xl grid-cols-1 gap-10 py-14 lg:grid-cols-12">
+    <aside class="lg:col-span-3">
+      <div class="lg:sticky lg:top-24">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-emerald-700">{% block policy_eyebrow %}{% endblock %}</p>
+        <h1 class="mt-2 font-display text-3xl font-bold text-[#0e2a21] sm:text-4xl">{% block policy_title %}{% endblock %}</h1>
+        {% block policy_updated %}{% endblock %}
+        {% block policy_toc %}{% endblock %}
+      </div>
+    </aside>
+
+    <article class="space-y-8 lg:col-span-9">
+      {% block policy_intro %}{% endblock %}
+      {% block policy_sections %}{% endblock %}
+      <p class="text-sm text-[#5b6575]">© ArkaShine Innovations Pvt. Ltd. · www.arkashine-innovations.com · All Rights Reserved</p>
+    </article>
+  </main>
+
+  {% include "website/partials/legal/_contact_strip.html" %}
+</div>
+{% endblock %}
