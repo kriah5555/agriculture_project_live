@@ -100,16 +100,14 @@ def home(request):
         # Public homepage (new ArkaShine website design): templates/website/home.html
         return render(request, 'website/home.html', {'demo_org_types': WEBSITE_DEMO_ORG_TYPES})
     elif request.method == 'POST':
-        # Legacy contact form of the old homepage (templates/home1.html)
+        # Legacy contact form of the removed old homepage. The new site posts
+        # to /website-enquiry/; keep saving anything an old cached page sends.
         form = ContactForm(request.POST)
         if form.is_valid():
             form.save()
-            messages.success(request,"Contact details added successfully")
-        else:
-            return render(request, 'home1.html', {'errors': form.errors})
-        
-        template_name = 'home1.html'
-        return render(request, template_name, {'message' : 'Contact details has been added successfully'})
+            messages.success(request, "Contact details added successfully")
+        return redirect('/#contact')
+    return redirect('/')
 
 def dashboard(request):
     return redirect('/welcome/')
@@ -177,7 +175,7 @@ def login(request):
         'admin-login': 'authapp/login1.html'
     }
 
-    template_name = 'home1.html'  # Default template for errors
+    template_name = 'authapp/login.html'  # fallback for unexpected login URLs
     context = {}
 
     if request.method == 'GET':

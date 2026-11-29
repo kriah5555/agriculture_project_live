@@ -172,7 +172,7 @@ build step on the server:
 enquiries are saved as *Soil Partner Interest* requests, everything else as
 *Contact* — both show in the admin **Notifications** page.
 
-The old homepage template (`templates/home1.html`) is no longer used for `/`.
+The old homepage (`templates/home1.html` and `static/home/`) has been removed; its few still-used assets moved to `static/agriapp/`.
 
 ---
 
