@@ -8,7 +8,6 @@ import os
 import json
 import numpy as np
 from PIL import Image
-import onnxruntime as ort
 
 MODEL_DIR    = os.path.join(os.path.dirname(__file__), 'models')
 MODEL_PATH   = os.path.join(MODEL_DIR, 'model.onnx')
@@ -29,6 +28,7 @@ def load_inference_assets():
         return False
 
     try:
+        import onnxruntime as ort   # heavy; import only when the model is first needed
         _ort_session = ort.InferenceSession(MODEL_PATH)
         with open(CLASSES_PATH, 'r') as f:
             _class_names = json.load(f)
@@ -40,8 +40,8 @@ def load_inference_assets():
         return False
 
 
-# Attempt to load assets on import (mirrors agri_ai.soil eager-load style)
-load_inference_assets()
+# Loaded on first prediction (predict_leaf_disease calls load_inference_assets),
+# not at import, so the site starts without the ONNX runtime in memory.
 
 # ImageNet normalization constants
 _MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)

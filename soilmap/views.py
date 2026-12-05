@@ -33,11 +33,25 @@ from agri_ai.fertilizer import (
 from agri_ai.soil     import load_models, predict_for_point, classify_fertility
 from agri_ai.features import get_weather, get_ndvi, get_elevation, get_soil_texture
 
-lgbm_models, rf_model = {}, None
-try:
-    lgbm_models, rf_model = load_models()
-except Exception as e:
-    print(f"[soilmap] model load warning: {e}")
+# The soil models are ~840 MB on disk, so they are loaded on first use (not at
+# import): the rest of the site starts fast and fits in a small server's RAM.
+import threading as _threading
+_soil_models = None
+_soil_models_lock = _threading.Lock()
+
+
+def _get_soil_models():
+    """(lgbm_models, rf_model), loaded once on first call and then cached."""
+    global _soil_models
+    if _soil_models is None:
+        with _soil_models_lock:
+            if _soil_models is None:
+                try:
+                    _soil_models = load_models()
+                except Exception as e:
+                    print(f"[soilmap] model load warning: {e}")
+                    return {}, None   # don't cache a failure; retry next request
+    return _soil_models
 
 
 class AdminRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
@@ -142,6 +156,7 @@ def predict_soil(request):
         if lat == 0 and lon == 0:
             return Response({'error': 'Provide valid lat/lon or a polygon.'}, status=status.HTTP_400_BAD_REQUEST)
 
+        lgbm_models, rf_model = _get_soil_models()
         if not lgbm_models:
             return Response({'error': 'Prediction models are not loaded on this server.'}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
@@ -243,6 +258,7 @@ def fertilizer_recommendation(request):
         if lat == 0 and lon == 0:
             return Response({'error': 'Provide valid lat/lon or a polygon.'}, status=status.HTTP_400_BAD_REQUEST)
 
+        lgbm_models, rf_model = _get_soil_models()
         if not lgbm_models:
             return Response({'error': 'Prediction models are not loaded on this server.'}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
@@ -459,6 +475,7 @@ def generate_soil_report_pdf(request):
             return Response({'error': 'Provide valid lat and lon.'}, status=status.HTTP_400_BAD_REQUEST)
 
         # Run prediction
+        lgbm_models, rf_model = _get_soil_models()
         if not lgbm_models:
             return Response({'error': 'Prediction models are not loaded on this server.'}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
